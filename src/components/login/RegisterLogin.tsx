@@ -65,13 +65,13 @@ const RegisterLogin = ({ children }: { children: React.ReactNode }): JSX.Element
         console.log('[Keycloak Event]', event);
 
         if (event === 'onInitError') {
-          console.error('[Keycloak Init Error]', error);
-          console.error('[Keycloak Init Error Details]', {
-            message: error?.message,
-            stack: error?.stack,
-            error: error?.error,
-            errorDescription: error?.error_description,
-          });
+            console.error('[Keycloak Init Error]', error);
+            console.error('[Keycloak Init Error Details]', {
+                message: error instanceof Error ? error.message : undefined,
+                stack: error instanceof Error ? error.stack : undefined,
+                error: error?.error,
+                errorDescription: error?.error_description,
+            });
 
           debugger;
         }
