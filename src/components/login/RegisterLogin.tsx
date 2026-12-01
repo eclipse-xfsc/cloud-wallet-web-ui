@@ -58,29 +58,31 @@ const RegisterLogin = ({ children }: { children: React.ReactNode }): JSX.Element
     <ReactKeycloakProvider
       authClient={keycloak}
       initOptions={{
-        checkLoginIframe: false, pkceMethod: 'S256', flow: 'standard',
+        checkLoginIframe: false,
+        pkceMethod: 'S256',
+        flow: 'standard',
         ...(debug ? { onLoad: 'check-sso' as const, responseMode: 'fragment' as const, enableLogging: true } : {}),
       }}
-     onEvent={(event, error) => {
+      onEvent={(event, error) => {
         console.log('[Keycloak Event]', event);
 
         if (event === 'onInitError') {
-            console.error('[Keycloak Init Error]', error);
-            console.error('[Keycloak Init Error Details]', {
-                message: error instanceof Error ? error.message : undefined,
-                stack: error instanceof Error ? error.stack : undefined,
-                error: error?.error,
-                errorDescription: error?.error_description,
-            });
-
-          debugger;
+          console.error('[Keycloak Init Error]', error);
+          console.error('[Keycloak Init Error Details]', {
+            message: error instanceof Error ? error.message : undefined,
+            stack: error instanceof Error ? error.stack : undefined,
+            error: error?.error,
+            errorDescription: error?.error_description,
+          });
         }
       }}
       onTokens={tokens => {
-        if (debug) console.info('[Keycloak Tokens]', {
-          hasAccessToken: !!tokens.token, hasRefreshToken: !!tokens.refreshToken,
-          hasIdToken: !!tokens.idToken,
-        });
+        if (debug)
+          console.info('[Keycloak Tokens]', {
+            hasAccessToken: !!tokens.token,
+            hasRefreshToken: !!tokens.refreshToken,
+            hasIdToken: !!tokens.idToken,
+          });
       }}
       LoadingComponent={<LoadingSpinner />}
     >

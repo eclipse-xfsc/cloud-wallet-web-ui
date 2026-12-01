@@ -15,12 +15,19 @@ export default function KeycloakLoginInterceptor({ children }: { children: React
     return (
       <main className="wallet-width wallet-main">
         <h1>Not authenticated (debug)</h1>
-        <button className="wallet-button" onClick={() => {
-          void keycloak.login({ redirectUri: window.location.origin + window.location.pathname + window.location.search }).catch(error => {
-            console.error("[Manual login]", error);
-            setFailed(true);
-          });
-        }}>Login manually</button>
+        <button
+          className="wallet-button"
+          onClick={() => {
+            void keycloak
+              .login({ redirectUri: window.location.origin + window.location.pathname + window.location.search })
+              .catch(error => {
+                console.error('[Manual login]', error);
+                setFailed(true);
+              });
+          }}
+        >
+          Login manually
+        </button>
         {failed && <p>Login failed. Check browser console.</p>}
       </main>
     );

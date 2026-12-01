@@ -1,10 +1,18 @@
 // Local UI fixtures only. No real account data or token validation.
 export const dynamic = 'force-dynamic';
-type Context = { params: { path: string[] } };
+interface Context {
+  params: { path: string[] };
+}
 const lists = new Set([
-  'plugin-discovery', 'credentials/list', 'credentials/offers/list',
-  'presentations/list', 'presentations/selection/all', 'devices/list',
-  'kms/did/list', 'credentials/backup/all', 'credentials/schemas',
+  'plugin-discovery',
+  'credentials/list',
+  'credentials/offers/list',
+  'presentations/list',
+  'presentations/selection/all',
+  'devices/list',
+  'kms/did/list',
+  'credentials/backup/all',
+  'credentials/schemas',
 ]);
 let settings = { language: 'de', historyLimit: 10 };
 async function handle(request: Request, { params }: Context): Promise<Response> {
