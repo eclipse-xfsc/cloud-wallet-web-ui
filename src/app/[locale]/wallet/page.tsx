@@ -15,8 +15,7 @@ export default function WalletHome(): JSX.Element {
   const headers = { Authorization: `Bearer ${keycloak.token}` };
   const history = useQuery({
     queryKey: ['historyList', headers],
-    queryFn: async () =>
-      await genericFetch<Events[]>(`${getRuntimeApiConfig().apiUrl}/history`, { headers }),
+    queryFn: async () => await genericFetch<Events[]>(`${getRuntimeApiConfig().apiUrl}/history`, { headers }),
   });
   const offers = useQuery({
     queryKey: ['offeringList', headers],
