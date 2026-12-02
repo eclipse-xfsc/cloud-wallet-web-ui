@@ -19,7 +19,7 @@ const Selection = (): JSX.Element => {
   const { keycloak } = useKeycloak();
   const { data: definitionData, isLoading: isLoadingDefinition } = useApiData<PresentationDefinitionData[]>(
     'presentationDefinitionList',
-    `${getRuntimeApiConfig().accountServiceUrl}/presentations/selection/all`,
+    `${getRuntimeApiConfig().apiUrl}/presentations/selection/all`,
     { headers: { Authorization: `Bearer ${keycloak.token}` } }
   );
   const [rowData, setRowData] = useState<TableBodyMap>();

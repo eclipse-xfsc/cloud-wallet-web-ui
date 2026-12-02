@@ -42,7 +42,7 @@ const AddBackupModal = ({ show, handleClose }: BackupModalProps): JSX.Element =>
 
     const getQrCode = async (): Promise<BackupUpload> => {
       return await genericFetch<BackupUpload>(
-        `${getRuntimeApiConfig().accountServiceUrl}/credentials/backup/link/upload?name=${formData.name}`,
+        `${getRuntimeApiConfig().apiUrl}/credentials/backup/link/upload?name=${formData.name}`,
         {
           headers: {
             Authorization: `Bearer ${keycloak.token}`,

@@ -18,7 +18,7 @@ const DidSelection = ({ getSelectedDID }: DidSelectionProps): JSX.Element => {
   const t = useTranslations('Presentation');
   const { keycloak } = useKeycloak();
   const [selectedDID, setSelectedDID] = useState<string>('');
-  const { data: didData } = useApiData<DidData>('didList', `${getRuntimeApiConfig().accountServiceUrl}/kms/did/list`, {
+  const { data: didData } = useApiData<DidData>('didList', `${getRuntimeApiConfig().apiUrl}/kms/did/list`, {
     headers: { Authorization: `Bearer ${keycloak.token}` },
   });
   const router = useRouter();

@@ -39,7 +39,7 @@ const Offering = (): JSX.Element => {
   const [isAccepting, setIsAccepting] = useState(false);
   const { data, isLoading } = useApiData<OfferingData[]>(
     'offeringList',
-    `${getRuntimeApiConfig().accountServiceUrl}/credentials/offers/list`,
+    `${getRuntimeApiConfig().apiUrl}/offers`,
     { headers: { Authorization: `Bearer ${keycloak.token}` } }
   );
 
@@ -105,7 +105,7 @@ const Offering = (): JSX.Element => {
   }, [rowData]);
 
   const handleDenyOffering = async (value: TableBody): Promise<void> => {
-    await genericFetch(`${getRuntimeApiConfig().accountServiceUrl}/credentials/offers/${value?.requestId}/deny`, {
+    await genericFetch(`${getRuntimeApiConfig().apiUrl}/credentials/offers/${value?.requestId}/deny`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${keycloak.token}` },
       body: JSON.stringify({ keyId: '' }),
@@ -119,7 +119,7 @@ const Offering = (): JSX.Element => {
 
   const handleCreateOnSubmit = (data: OfferingLinkData): void => {
     const offerLink = async (): Promise<void> => {
-      await genericFetch(`${getRuntimeApiConfig().accountServiceUrl}/credentials/offers/create`, {
+      await genericFetch(`${getRuntimeApiConfig().apiUrl}/offers`, {
         headers: { Authorization: `Bearer ${keycloak.token}` },
         body: JSON.stringify({ credential_offer: data.offeringLink }),
         method: 'PUT',
@@ -140,7 +140,7 @@ const Offering = (): JSX.Element => {
     const acceptOffering = async (): Promise<void> => {
       setIsAccepting(true);
 
-      await genericFetch(`${getRuntimeApiConfig().accountServiceUrl}/credentials/offers/${value?.requestId}/accept`, {
+      await genericFetch(`${getRuntimeApiConfig().apiUrl}/credentials/offers/${value?.requestId}/accept`, {
         method: 'POST',
         headers: { Authorization: `Bearer ${keycloak.token}` },
         body: JSON.stringify({ keyId: did }),

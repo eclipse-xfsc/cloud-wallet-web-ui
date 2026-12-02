@@ -44,8 +44,8 @@ const Presentations = (): JSX.Element => {
   const { keycloak } = useKeycloak();
   const { data, isLoading } = useApiData<VerifiablePresentation[]>(
     'presentationList',
-    `${getRuntimeApiConfig().accountServiceUrl}/presentations/list`,
-    { headers: { Authorization: `Bearer ${keycloak.token}` }, method: 'POST' }
+    `${getRuntimeApiConfig().apiUrl}/presentations`,
+    { headers: { Authorization: `Bearer ${keycloak.token}` }, method: 'GET' }
   );
   const t = useTranslations('PresentationsList');
 

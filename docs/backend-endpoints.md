@@ -149,23 +149,22 @@ Successful receipt/presentation processing should return a stable transaction/re
 
 ## 6. Existing Keycloak UI: legacy Account Service adapter still required
 
-The modern contract above is implemented by the simplified **mock UI**. The existing non-mock Keycloak wallet still uses its original Account Service pages beneath the new navigation. It is not yet a drop-in client for the new Holder `candidates/approve` contract. Until those pages are migrated, its actual additional calls (relative to `WALLET_ACCOUNT_SERVICE_URL`) are:
+The modern contract above is implemented by the simplified **mock UI**. The existing non-mock Keycloak wallet still uses its original Account Service pages beneath the new navigation. It is not yet a drop-in client for the new Holder `candidates/approve` contract. Until those pages are migrated, its actual additional calls (relative to `WALLET_API_URL`) are:
 
 | Method | Relative endpoint | Purpose |
 | --- | --- | --- |
-| GET | `/configurations/list` | Bootstrap configuration/history limit; stored language no longer overrides explicit UI locale |
-| PUT | `/configurations/save` | Existing bootstrap fallback if configuration loading fails |
-| GET | `/plugin-discovery` | Existing bootstrap plugin discovery |
-| POST | `/credentials/list` | Credential list/search (`{search}`) |
-| GET | `/credentials/offers/list` | Offers |
-| PUT | `/credentials/offers/create` | Import offer (`{credential_offer}`) |
+| GET | `/accounts/configuration/user` | Bootstrap configuration/history limit; stored language no longer overrides explicit UI locale |
+| PUT | `/accounts/configuration/user` | Existing bootstrap fallback if configuration loading fails |
+| POST | `/credentials` | Credential list/search (`{search}`) |
+| GET | `/offers` | Offers |
+| PUT | `/offers` | Import offer (`{credential_offer}`) |
 | POST | `/credentials/offers/{id}/accept` | Accept using `{keyId}` |
 | POST | `/credentials/offers/{id}/deny` | Reject offer |
 | GET | `/presentations/selection/all` | Legacy presentation request list |
 | GET | `/presentations/selection/{id}` | Legacy matching credentials |
 | POST | `/presentations/proof/{id}` | Legacy proof (`{signKeyId, filters}`), not the modern consent API |
-| GET | `/presentations/list` | Legacy sent presentations |
-| GET | `/history/list` | Legacy history (`{events:[...]}`) |
+| GET | `/presentations` | Legacy sent presentations |
+| GET | `/accounts/history` | Account history array |
 | GET | `/kms/did/list` | Existing DID selector used for receiving/presenting |
 
 Do not expose the legacy proof endpoint as a substitute for the real Holder manual-consent API. Migrate the production UI to `candidates` + `approve`, or add a contract-aware adapter that preserves selection validation and consent. Backup, devices, DID administration and plugin-management pages remain in the source as legacy routes, but are not part of the simplified navigation or the core endpoint list.
@@ -184,6 +183,6 @@ Use `POST /api/credentials` (integrated UI: `/api/mock/credentials`) with a JSON
 }
 ```
 
-All filter fields are optional; `{ "filter": {} }` returns all credentials belonging to the authenticated account. Filters are combined with AND. Search is case-insensitive across display name, issuer and claim values; format and issuer match exactly. Unknown filter fields or non-string filter values return 400. GET is no longer supported and returns 405 with `Allow: POST` for an authenticated request. The response remains an array of credentials. The legacy real Account Service already uses `POST /credentials/list`; it is unchanged.
+All filter fields are optional; `{ "filter": {} }` returns all credentials belonging to the authenticated account. Filters are combined with AND. Search is case-insensitive across display name, issuer and claim values; format and issuer match exactly. Unknown filter fields or non-string filter values return 400. GET is no longer supported and returns 405 with `Allow: POST` for an authenticated request. The response remains an array of credentials. The legacy real Account Service already uses `POST /credentials`; it is unchanged.
 
 See [Redirect routes and Bearer-token boundaries](redirect-routes.md) for the external website -> login -> review flow and public/authenticated endpoint distinction.

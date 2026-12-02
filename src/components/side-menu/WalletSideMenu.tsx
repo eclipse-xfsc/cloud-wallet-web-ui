@@ -1,26 +1,15 @@
 'use client';
 
 import useScreenSize from '@/hooks/useScreenSize';
-import { faBars, faChevronLeft, faHistory, faWallet } from '@fortawesome/free-solid-svg-icons';
+import { faBars, faChevronLeft, faHistory } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 import { Button, Image, Nav, NavbarBrand, NavItem } from 'react-bootstrap';
 import css from './WalletSideMenu.module.scss';
-import { useQueryClient } from '@tanstack/react-query';
 import { type NavLink, getWalletMenuItems } from '@/utils/headerData';
 import { useTranslations, useLocale } from 'next-intl';
-
-export interface Plugin {
-  name: string;
-  route: string;
-  url: string;
-}
-
-export interface PluginWrapper {
-  plugins: Plugin[];
-}
 
 const WalletSideMenu = (): JSX.Element => {
   const [open, setOpen] = useState(false);
@@ -28,27 +17,9 @@ const WalletSideMenu = (): JSX.Element => {
   const pathname = usePathname();
   const t = useTranslations('WalletMenu');
   const locale = useLocale();
-  const [links, setLinks] = useState(getWalletMenuItems(t, locale));
-  const pluginDiscoveryData = useQueryClient().getQueryData<PluginWrapper>(['pluginDiscovery']);
+  const links = getWalletMenuItems(t, locale);
   const sidebarRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    if (!pluginDiscoveryData) return;
-
-    const filteredLinks: NavLink[] = links.filter(link => link.name !== 'Plugins');
-
-    const pluginParent: NavLink = {
-      name: 'Plugins',
-      icon: faWallet,
-      children:
-        pluginDiscoveryData?.plugins?.map((plugin: Plugin) => ({
-          name: plugin.name,
-          href: `/${locale}/wallet/plugins/${plugin.route}`,
-        })) ?? [],
-    };
-
-    setLinks([...filteredLinks, pluginParent]);
-  }, []);
 
   useEffect(() => {
     if (screenSize.width > 768 && open) {

@@ -23,7 +23,7 @@ const Did = (): JSX.Element => {
   const queryClient = useQueryClient();
   const { data, isLoading } = useApiData<DidData>(
     'didList',
-    `${getRuntimeApiConfig().accountServiceUrl}/kms/did/list`,
+    `${getRuntimeApiConfig().apiUrl}/kms/did/list`,
     {
       headers: { Authorization: `Bearer ${keycloak.token}` },
     }
@@ -45,7 +45,7 @@ const Did = (): JSX.Element => {
 
   const handleCreateDidOnSubmit = (keyType: string): void => {
     const createDid = async (): Promise<void> => {
-      await genericFetch(`${getRuntimeApiConfig().accountServiceUrl}/kms/did/create`, {
+      await genericFetch(`${getRuntimeApiConfig().apiUrl}/kms/did/create`, {
         headers: { Authorization: `Bearer ${keycloak.token}` },
         body: JSON.stringify({ keyType }),
         method: 'POST',

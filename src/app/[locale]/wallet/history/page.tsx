@@ -3,7 +3,7 @@ import { getRuntimeApiConfig } from '@/service/runtimeApiConfig';
 
 import Table, { type TableData } from '@/components/table/Table';
 import { useApiData } from '@/service/apiService';
-import type { DefaultConfig, HistoryData } from '@/service/types';
+import type { DefaultConfig, Events } from '@/service/types';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { Col, Container, Row } from 'react-bootstrap';
@@ -19,20 +19,20 @@ const History = (): JSX.Element => {
   const config = useQueryClient().getQueryData<DefaultConfig>(['defaultConfig']);
   const [tableData, setTableData] = useState<TableData>();
   const [historyLength, setHistoryLength] = useState<number>(0);
-  const { data, isLoading } = useApiData<HistoryData>(
+  const { data, isLoading } = useApiData<Events[]>(
     'historyList',
-    `${getRuntimeApiConfig().accountServiceUrl}/history/list`,
+    `${getRuntimeApiConfig().apiUrl}/accounts/history`,
     { headers: { Authorization: `Bearer ${keycloak.token}` } }
   );
 
   useEffect(() => {
-    if (!data || data.events.length <= 0) return;
+    if (!data || data.length <= 0) return;
 
-    setHistoryLength(data.events.length);
+    setHistoryLength(data.length);
 
     setTableData({
       head: ['event', 'type', 'userId', 'timestamp'],
-      body: data.events
+      body: data
         .map(({ ...history }, i) => {
           return {
             ...history,

@@ -25,8 +25,7 @@ services:
       KEYCLOAK_AUTH_URL: http://localhost:8081
       KEYCLOAK_REALM: demo-tenant
       KEYCLOAK_CLIENT_ID: wallet
-      WALLET_API_URL: /api
-      WALLET_ACCOUNT_SERVICE_URL: /api/local-accounts
+      WALLET_API_URL: /api/local-accounts
       NEXT_TELEMETRY_DISABLED: '1'
     volumes:
       - .:/app

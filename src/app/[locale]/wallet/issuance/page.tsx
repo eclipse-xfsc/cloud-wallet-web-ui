@@ -28,7 +28,7 @@ const Issuance = (): JSX.Element => {
   const [credentialOfferLink, setCredentialOfferLink] = useState('');
   const { data, isLoading } = useApiData<IssuanceData[]>(
     'schemaList',
-    `${getRuntimeApiConfig().accountServiceUrl}/credentials/schemas`,
+    `${getRuntimeApiConfig().apiUrl}/credentials/schemas`,
     { headers: { Authorization: `Bearer ${keycloak.token}` } }
   );
 
@@ -102,7 +102,7 @@ const Issuance = (): JSX.Element => {
     event.preventDefault();
 
     const getIssuedLink = async (): Promise<CredentialOffer> => {
-      return await genericFetch<CredentialOffer>(`${getRuntimeApiConfig().accountServiceUrl}/credentials/issue`, {
+      return await genericFetch<CredentialOffer>(`${getRuntimeApiConfig().apiUrl}/credentials/issue`, {
         headers: { Authorization: `Bearer ${keycloak.token}` },
         body: JSON.stringify({
           payload: {

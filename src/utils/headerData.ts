@@ -92,10 +92,6 @@ export function getWalletMenuItems(t: (str: string) => string, locale: string): 
       href: `/${locale}/wallet/settings`,
       children: [
         {
-          name: t('plugin-overview'),
-          href: `/${locale}/wallet/plugin-overview`,
-        },
-        {
           name: t('pairing-management'),
           href: `/${locale}/wallet/pairing-management`,
         },

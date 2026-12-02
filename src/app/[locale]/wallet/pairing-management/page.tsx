@@ -30,7 +30,7 @@ const PairingManagement = (): JSX.Element => {
   const [qrCode, setQrCode] = useState('');
   const { data, isLoading } = useApiData<DevicesData[]>(
     'devicesList',
-    `${getRuntimeApiConfig().accountServiceUrl}/devices/list`,
+    `${getRuntimeApiConfig().apiUrl}/devices/list`,
     { headers: { Authorization: `Bearer ${keycloak.token}` } }
   );
 
@@ -64,7 +64,7 @@ const PairingManagement = (): JSX.Element => {
           setShowSeeDetails(true);
           break;
         case 'block':
-          await genericFetch(`${getRuntimeApiConfig().accountServiceUrl}/devices/block/${value.id}`, {
+          await genericFetch(`${getRuntimeApiConfig().apiUrl}/devices/block/${value.id}`, {
             headers: { Authorization: `Bearer ${keycloak.token}` },
             method: 'POST',
           })
@@ -75,7 +75,7 @@ const PairingManagement = (): JSX.Element => {
             .catch(setError);
           break;
         case 'delete':
-          await genericFetch(`${getRuntimeApiConfig().accountServiceUrl}/devices/${value.id}`, {
+          await genericFetch(`${getRuntimeApiConfig().apiUrl}/devices/${value.id}`, {
             headers: { Authorization: `Bearer ${keycloak.token}` },
             method: 'DELETE',
           })
@@ -94,7 +94,7 @@ const PairingManagement = (): JSX.Element => {
   }, [rowData]);
 
   const handleQrCodeClick = (): void => {
-    genericFetch<string>(`${getRuntimeApiConfig().accountServiceUrl}/devices/link`, {
+    genericFetch<string>(`${getRuntimeApiConfig().apiUrl}/devices/link`, {
       headers: {
         Authorization: `Bearer ${keycloak.token}`,
       },

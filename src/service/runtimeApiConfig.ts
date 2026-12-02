@@ -1,6 +1,5 @@
 interface RuntimeApiConfig {
   apiUrl: string;
-  accountServiceUrl: string;
 }
 declare global {
   interface Window {
@@ -12,7 +11,6 @@ export function getRuntimeApiConfig(): RuntimeApiConfig {
   const config = typeof window === 'undefined' ? undefined : window.__WALLET_API_CONFIG__;
   if (config) return config;
   return {
-    apiUrl: process.env.API_URL ?? '/api',
-    accountServiceUrl: process.env.API_URL_ACCOUNT_SERVICE ?? '/api/accounts',
+    apiUrl: process.env.WALLET_API_URL ?? '/api',
   };
 }

@@ -16,7 +16,7 @@ const CreateDidModal = ({ show, handleClose, onSubmit }: CreateDidModalProps): J
   const { keycloak } = useKeycloak();
   const [selectedDID, setSelectedDID] = useState<string>('');
   const t = useTranslations('Did');
-  const { data } = useApiData<string[]>('keyTypes', `${getRuntimeApiConfig().accountServiceUrl}/kms/keyTypes`, {
+  const { data } = useApiData<string[]>('keyTypes', `${getRuntimeApiConfig().apiUrl}/kms/keyTypes`, {
     headers: { Authorization: `Bearer ${keycloak.token}` },
   });
 

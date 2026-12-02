@@ -58,7 +58,8 @@ export interface Events {
   event: string;
   timestamp: string;
   type: string;
-  userId: string;
+  userId?: string;
+  id?: string;
 }
 
 export interface IssuanceSchemaData {

@@ -63,7 +63,7 @@ const PresentationSelection = ({ presentationDefinition }: PresentationSelection
   useEffect(() => {
     const presentationSelection = async (): Promise<VerifiableCredentials[]> => {
       return await genericFetch(
-        `${getRuntimeApiConfig().accountServiceUrl}/presentations/selection/${presentationDefinition.id}`,
+        `${getRuntimeApiConfig().apiUrl}/presentations/selection/${presentationDefinition.id}`,
         {
           headers: {
             Authorization: `Bearer ${keycloak.token}`,
@@ -89,7 +89,7 @@ const PresentationSelection = ({ presentationDefinition }: PresentationSelection
   const handleTransmitPresentation = (): void => {
     const transmitPresentation = async (): Promise<any> => {
       return await genericFetch(
-        `${getRuntimeApiConfig().accountServiceUrl}/presentations/proof/${presentationDefinition.id}`,
+        `${getRuntimeApiConfig().apiUrl}/presentations/proof/${presentationDefinition.id}`,
         {
           headers: {
             Authorization: `Bearer ${keycloak.token}`,

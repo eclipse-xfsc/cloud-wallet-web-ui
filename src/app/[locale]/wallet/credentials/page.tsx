@@ -27,7 +27,7 @@ const Wallet = (): JSX.Element => {
   const { keycloak } = useKeycloak();
   const { data, isLoading } = useApiData<CodedVerifiableCredentials[]>(
     'credentialList',
-    `${getRuntimeApiConfig().accountServiceUrl}/credentials/list`,
+    `${getRuntimeApiConfig().apiUrl}/credentials`,
     {
       headers: { Authorization: `Bearer ${keycloak.token}` },
       body: JSON.stringify({ search: '' }),
@@ -87,7 +87,7 @@ const Wallet = (): JSX.Element => {
   const handleOnSearch = debounce((searchValue: string): void => {
     const getFilteredCredentials = async (): Promise<CodedVerifiableCredentials[]> => {
       return await genericFetch<CodedVerifiableCredentials[]>(
-        `${getRuntimeApiConfig().accountServiceUrl}/credentials/list`,
+        `${getRuntimeApiConfig().apiUrl}/credentials`,
         {
           headers: { Authorization: `Bearer ${keycloak.token}` },
           body: JSON.stringify({ search: searchValue }),

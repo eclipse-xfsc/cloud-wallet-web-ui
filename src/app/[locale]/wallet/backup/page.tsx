@@ -34,7 +34,7 @@ const Backup = (): JSX.Element => {
   const [qrData, setQrData] = useState<QrCodeModalProps>();
   const { data, isLoading } = useApiData<BackupList>(
     'backupList',
-    `${getRuntimeApiConfig().accountServiceUrl}/credentials/backup/all`,
+    `${getRuntimeApiConfig().apiUrl}/credentials/backup/all`,
     { headers: { Authorization: `Bearer ${keycloak.token}` } }
   );
 
@@ -66,7 +66,7 @@ const Backup = (): JSX.Element => {
         case 'download':
           setQrData({
             qrCode: await genericFetch<BackupQrCodeData>(
-              `${getRuntimeApiConfig().accountServiceUrl}/credentials/backup/link/download?bindingId=${
+              `${getRuntimeApiConfig().apiUrl}/credentials/backup/link/download?bindingId=${
                 value.bindingId
               }`,
               {
@@ -82,7 +82,7 @@ const Backup = (): JSX.Element => {
           break;
         case 'delete':
           await genericFetch<BackupQrCodeData>(
-            `${getRuntimeApiConfig().accountServiceUrl}/credentials/backup/${value.bindingId}`,
+            `${getRuntimeApiConfig().apiUrl}/credentials/backup/${value.bindingId}`,
             {
               headers: { Authorization: `Bearer ${keycloak.token}` },
               method: 'DELETE',

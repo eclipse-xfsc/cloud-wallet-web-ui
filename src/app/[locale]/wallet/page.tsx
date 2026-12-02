@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { useKeycloak } from '@react-keycloak/web';
 import { useQuery } from '@tanstack/react-query';
 import { genericFetch } from '@/service/apiService';
-import { type HistoryData, type OfferingData } from '@/service/types';
+import { type Events, type OfferingData } from '@/service/types';
 import Icon from '@/components/wallet-ui/Icon';
 export default function WalletHome(): JSX.Element {
   const locale = useLocale();
@@ -16,17 +16,17 @@ export default function WalletHome(): JSX.Element {
   const history = useQuery({
     queryKey: ['historyList', headers],
     queryFn: async () =>
-      await genericFetch<HistoryData>(`${getRuntimeApiConfig().accountServiceUrl}/history/list`, { headers }),
+      await genericFetch<Events[]>(`${getRuntimeApiConfig().apiUrl}/accounts/history`, { headers }),
   });
   const offers = useQuery({
     queryKey: ['offeringList', headers],
     queryFn: async () =>
-      await genericFetch<OfferingData[]>(`${getRuntimeApiConfig().accountServiceUrl}/credentials/offers/list`, {
+      await genericFetch<OfferingData[]>(`${getRuntimeApiConfig().apiUrl}/offers`, {
         headers,
       }),
   });
   const pending = offers.data?.filter(offer => offer.status === 'received').length ?? 0;
-  const events = [...(history.data?.events ?? [])]
+  const events = [...(history.data ?? [])]
     .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
     .slice(0, 3);
   return (

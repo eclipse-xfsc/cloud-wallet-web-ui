@@ -1,5 +1,4 @@
 import { getRuntimeApiConfig } from '@/service/runtimeApiConfig';
-import { type Plugin } from '@/components/side-menu/WalletSideMenu';
 import { genericFetch } from '@/service/apiService';
 import type { DefaultConfig } from '@/service/types';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -19,26 +18,14 @@ const DiscoveryContext = ({ children }: DiscoveryContextProps): JSX.Element => {
     queryKey: ['defaultConfig'],
     queryFn: getDefaultSettings,
   });
-  const { isLoading: pluginIsLoading } = useQuery({
-    queryKey: ['pluginDiscovery'],
-    queryFn: getPluginDiscovery,
-  });
   const { setError } = useContext(AppContext);
 
   useEffect(() => {
     if (configError) void setDefaultSettings();
   }, [configError]);
 
-  async function getPluginDiscovery(): Promise<Plugin[]> {
-    return await genericFetch<Plugin[]>(`${getRuntimeApiConfig().accountServiceUrl}/plugin-discovery`, {
-      headers: {
-        Authorization: `Bearer ${keycloak.token}`,
-      },
-    });
-  }
-
   async function getDefaultSettings(): Promise<DefaultConfig> {
-    return await genericFetch<DefaultConfig>(`${getRuntimeApiConfig().accountServiceUrl}/configurations/list`, {
+    return await genericFetch<DefaultConfig>(`${getRuntimeApiConfig().apiUrl}/accounts/configuration/user`, {
       headers: {
         Authorization: `Bearer ${keycloak.token}`,
       },
@@ -46,7 +33,7 @@ const DiscoveryContext = ({ children }: DiscoveryContextProps): JSX.Element => {
   }
 
   async function setDefaultSettings(): Promise<void> {
-    await genericFetch(`${getRuntimeApiConfig().accountServiceUrl}/configurations/save`, {
+    await genericFetch(`${getRuntimeApiConfig().apiUrl}/accounts/configuration/user`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',
@@ -65,7 +52,7 @@ const DiscoveryContext = ({ children }: DiscoveryContextProps): JSX.Element => {
       });
   }
 
-  if (pluginIsLoading || configIsLoading) {
+  if (configIsLoading) {
     return (
       <div
         className="position-absolute vw-100 vh-100 z-3 d-flex justify-content-center align-items-center"

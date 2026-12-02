@@ -28,14 +28,6 @@ const RegisterLogin = ({ children }: { children: React.ReactNode }): JSX.Element
     const params = new URLSearchParams(window.location.search);
     const presentation = params.get('presentation');
     if (presentation) localStorage.setItem('urlParams', JSON.stringify({ presentation }));
-    const plugin = params.get('params');
-    if (plugin) {
-      try {
-        localStorage.setItem('pluginParams', JSON.stringify(JSON.parse(plugin)));
-      } catch {
-        setError(new Error('Invalid plugin request'));
-      }
-    }
   }, [setError]);
 
   useEffect(() => {

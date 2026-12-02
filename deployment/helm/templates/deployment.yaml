@@ -35,8 +35,6 @@ spec:
               value: {{ .Values.keycloak.clientId | quote }}
             - name: WALLET_API_URL
               value: {{ printf "https://%s/api" (include "wallet.hostname" .) | quote }}
-            - name: WALLET_ACCOUNT_SERVICE_URL
-              value: {{ printf "https://%s/api/accounts" (include "wallet.hostname" .) | quote }}
             {{- range $k, $v := .Values.env }}
             - name: {{ $k }}
               value: {{ $v | quote }}
