@@ -61,6 +61,7 @@
     "history": "Verlauf"
   },
   "CredentialsOverview": {
+    "decodeFailed": "Nachweise konnten nicht gelesen werden.",
     "title": "Ihre Dokumente",
     "date": "Datum",
     "view": "Anzeigen",
@@ -131,6 +132,7 @@
     "not-found": "Plugin nicht gefunden"
   },
   "SimpleWallet": {
+    "credentials": "Nachweise",
     "start": "Start",
     "send": "Nachweis erbringen",
     "receive": "Nachweis empfangen",

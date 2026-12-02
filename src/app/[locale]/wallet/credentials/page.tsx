@@ -1,25 +1,24 @@
+/* eslint-disable prettier/prettier */
 'use client';
 import { getRuntimeApiConfig } from '@/service/runtimeApiConfig';
 
-import CredentialColumn from '@/components/credential-column/CredentialColumn';
+import CredentialCard from '@/components/credentials/CredentialCard';
+import { decode } from '@/service/credentials/decoder';
+import type { Credential } from '@/service/credentials/decoder';
 import Divider from '@/components/divider/Divider';
 import LoadingSpinner from '@/components/loading-spinner/LoadingSpinner';
 import NoData from '@/components/no-data/NoData';
 import SearchButton from '@/components/search-button/SearchButton';
 import { useApiData } from '@/service/apiService';
-import type { CredentialData, VerifiableCredentials } from '@/service/types';
-import { AppContext } from '@/store/AppContextProvider';
 import { useKeycloak } from '@react-keycloak/web';
-import { digest } from '@sd-jwt/crypto-nodejs';
-import { decodeSdJwt } from '@sd-jwt/decode';
 import { useTranslations } from 'next-intl';
-import { useContext, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Col, Container, Row } from 'react-bootstrap';
 import css from './wallet.module.scss';
 
 const Wallet = (): JSX.Element => {
   const { keycloak } = useKeycloak();
-  const { data, isLoading } = useApiData<{ credentials: Record<string, string> }>(
+  const { data, isLoading } = useApiData<{ credentials: Record<string, string> }> (
     'credentialList',
     `${getRuntimeApiConfig().apiUrl}/credentials`,
     {
@@ -28,31 +27,20 @@ const Wallet = (): JSX.Element => {
       method: 'POST',
     }
   );
-  const { setError } = useContext(AppContext);
   const t = useTranslations('CredentialsOverview');
-  const [filteredCredentials, setFilteredCredentials] = useState<VerifiableCredentials[]>([]);
+  const [filteredCredentials, setFilteredCredentials] = useState<Credential[]>([]);
 
   const [search, setSearch] = useState('');
+  const [failed, setFailed] = useState(0);
   useEffect(() => {
+    let active = true;
     if (!data) return;
-    Promise.all(
-      Object.entries(data.credentials ?? {}).map(async ([id, raw]) => {
-        let credential: CredentialData;
-        if (raw.trim().startsWith('{')) {
-          credential = JSON.parse(raw) as CredentialData;
-        } else {
-          const decoded = await decodeSdJwt(raw, digest);
-          credential = {
-            vct: decoded.jwt.payload.vct as string,
-            issuer: decoded.jwt.payload.iss as string,
-            credentialSubject: decoded.jwt.payload as Record<string, string>,
-          };
-        }
-        return { description: { id }, credentials: { [id]: credential } };
-      })
-    )
-      .then(setFilteredCredentials)
-      .catch(setError);
+    void Promise.allSettled(Object.entries(data.credentials ?? {}).map(([id, raw]) => decode(id, raw))).then(results => {
+      if (!active) return;
+      setFilteredCredentials(results.flatMap(r => r.status === 'fulfilled' ? [r.value] : []));
+      setFailed(results.filter(r => r.status === 'rejected').length);
+    });
+    return () => { active = false; };
   }, [data]);
 
   const visibleCredentials = filteredCredentials.filter(credential =>
@@ -76,11 +64,8 @@ const Wallet = (): JSX.Element => {
       );
     }
 
-    return visibleCredentials.map((credential, i) => (
-      <CredentialColumn
-        key={credential?.description?.id ?? i}
-        credential={credential}
-      />
+    return visibleCredentials.map(credential => (
+      <CredentialCard key={credential.id} credential={credential} />
     ));
   };
 
@@ -99,6 +84,7 @@ const Wallet = (): JSX.Element => {
 
       <Divider className="my-2" />
 
+      {failed > 0 && <p role="alert">{failed} {t('decodeFailed')}</p>}
       <div className={css['cards-container']}>{renderCredentials()}</div>
     </Container>
   );

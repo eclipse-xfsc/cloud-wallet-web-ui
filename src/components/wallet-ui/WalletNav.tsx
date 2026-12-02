@@ -12,6 +12,7 @@ export default function WalletNav(): JSX.Element {
   const base = `/${locale}/wallet`;
   const links = [
     ['', 'start'],
+    ['/credentials', 'credentials'],
     ['/presentations', 'send'],
     ['/offering', 'receive'],
     ['/history', 'history'],

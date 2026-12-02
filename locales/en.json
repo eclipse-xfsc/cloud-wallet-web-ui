@@ -61,6 +61,7 @@
     "history": "History"
   },
   "CredentialsOverview": {
+    "decodeFailed": "credentials could not be decoded.",
     "title": "Your Documents",
     "date": "Date",
     "view": "View",
@@ -131,6 +132,7 @@
     "not-found": "Plugin not found"
   },
   "SimpleWallet": {
+    "credentials": "Credentials",
     "start": "Home",
     "send": "Present a credential",
     "receive": "Receive a credential",
