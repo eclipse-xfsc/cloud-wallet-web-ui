@@ -153,8 +153,8 @@ The modern contract above is implemented by the simplified **mock UI**. The exis
 
 | Method | Relative endpoint | Purpose |
 | --- | --- | --- |
-| GET | `/accounts/configuration/user` | Bootstrap configuration/history limit; stored language no longer overrides explicit UI locale |
-| PUT | `/accounts/configuration/user` | Existing bootstrap fallback if configuration loading fails |
+| GET | `/configuration/user` | Bootstrap configuration/history limit; stored language no longer overrides explicit UI locale |
+| PUT | `/configuration/user` | Existing bootstrap fallback if configuration loading fails |
 | POST | `/credentials` | Credential list/search (`{search}`) |
 | GET | `/offers` | Offers |
 | PUT | `/offers` | Import offer (`{credential_offer}`) |
@@ -162,7 +162,7 @@ The modern contract above is implemented by the simplified **mock UI**. The exis
 | GET | `/presentations/selection/all` | Legacy presentation request list |
 | GET | `/presentations/selection/{id}` | Legacy matching credentials |
 | GET | `/presentations` | Legacy sent presentations |
-| GET | `/accounts/history` | Account history array |
+| GET | `/history` | Account history array |
 
 Do not expose the legacy proof endpoint as a substitute for the real Holder manual-consent API. Migrate the production UI to `candidates` + `approve`, or add a contract-aware adapter that preserves selection validation and consent. Presentation submission is disabled until the gateway supports ownership-checked fulfillment.
 

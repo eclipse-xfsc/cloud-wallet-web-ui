@@ -37,11 +37,9 @@ const Offering = (): JSX.Element => {
   const [showModal, setShowModal] = useState(false);
   const [showAcceptModal, setShowAcceptModal] = useState(false);
   const [isAccepting, setIsAccepting] = useState(false);
-  const { data, isLoading } = useApiData<OfferingData[]>(
-    'offeringList',
-    `${getRuntimeApiConfig().apiUrl}/offers`,
-    { headers: { Authorization: `Bearer ${keycloak.token}` } }
-  );
+  const { data, isLoading } = useApiData<OfferingData[]>('offeringList', `${getRuntimeApiConfig().apiUrl}/offers`, {
+    headers: { Authorization: `Bearer ${keycloak.token}` },
+  });
 
   useEffect(() => {
     if (!data || data.length <= 0) return;
@@ -105,11 +103,14 @@ const Offering = (): JSX.Element => {
   }, [rowData]);
 
   const handleDenyOffering = async (value: TableBody): Promise<void> => {
-    await genericFetch(`${getRuntimeApiConfig().apiUrl}/offers/accept/${encodeURIComponent(String(value?.requestId))}`, {
-      method: 'DELETE',
-      headers: { Authorization: `Bearer ${keycloak.token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ accept: false }),
-    })
+    await genericFetch(
+      `${getRuntimeApiConfig().apiUrl}/offers/accept/${encodeURIComponent(String(value?.requestId))}`,
+      {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${keycloak.token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ accept: false }),
+      }
+    )
       .then(() => {
         void queryClient.invalidateQueries({ queryKey: ['offeringList'] });
         toast.success(t('deny-success'));
@@ -140,11 +141,14 @@ const Offering = (): JSX.Element => {
     const acceptOffering = async (): Promise<void> => {
       setIsAccepting(true);
 
-      await genericFetch(`${getRuntimeApiConfig().apiUrl}/offers/accept/${encodeURIComponent(String(value?.requestId))}`, {
-        method: 'DELETE',
-        headers: { Authorization: `Bearer ${keycloak.token}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ accept: true }),
-      });
+      await genericFetch(
+        `${getRuntimeApiConfig().apiUrl}/offers/accept/${encodeURIComponent(String(value?.requestId))}`,
+        {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${keycloak.token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ accept: true }),
+        }
+      );
     };
 
     acceptOffering()

@@ -10,13 +10,17 @@ interface IApiData<T> {
 
 export const genericFetch = async <T>(url: string, config?: RequestInit): Promise<T> => {
   try {
-    const response = await fetch(url, config);
+    const headers = new Headers(config?.headers);
+    if (typeof config?.body === 'string' && !headers.has('Content-Type'))
+      headers.set('Content-Type', 'application/json');
+    const response = await fetch(url, { ...config, headers });
 
     if (!response.ok) {
       throw new Error(`Request failed with status: ${response.status}`);
     }
 
-    const data: T = await response.json();
+    const body = await response.text();
+    const data = (body ? JSON.parse(body) : undefined) as T;
 
     return data;
   } catch (error) {

@@ -15,8 +15,7 @@ export default function WalletHome(): JSX.Element {
   const headers = { Authorization: `Bearer ${keycloak.token}` };
   const history = useQuery({
     queryKey: ['historyList', headers],
-    queryFn: async () =>
-      await genericFetch<Events[]>(`${getRuntimeApiConfig().apiUrl}/accounts/history`, { headers }),
+    queryFn: async () => await genericFetch<Events[]>(`${getRuntimeApiConfig().apiUrl}/history`, { headers }),
   });
   const offers = useQuery({
     queryKey: ['offeringList', headers],
@@ -50,7 +49,7 @@ export default function WalletHome(): JSX.Element {
               <p>{t(`${key}Text`)}</p>
               <Link
                 className={`wallet-button ${key === 'receive' ? 'outline' : ''}`}
-                href={`${base}/${key === 'send' ? 'selection' : 'offering'}`}
+                href={`${base}/${key === 'send' ? 'presentations' : 'offering'}`}
               >
                 {t(key)}
               </Link>

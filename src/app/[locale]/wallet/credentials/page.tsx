@@ -6,31 +6,25 @@ import Divider from '@/components/divider/Divider';
 import LoadingSpinner from '@/components/loading-spinner/LoadingSpinner';
 import NoData from '@/components/no-data/NoData';
 import SearchButton from '@/components/search-button/SearchButton';
-import { genericFetch, useApiData } from '@/service/apiService';
-import type {
-  CredentialData,
-  CredentialList,
-  CodedVerifiableCredentials,
-  VerifiableCredentials,
-} from '@/service/types';
+import { useApiData } from '@/service/apiService';
+import type { CredentialData, VerifiableCredentials } from '@/service/types';
 import { AppContext } from '@/store/AppContextProvider';
-import { debounce } from '@/utils/timeUtils';
 import { useKeycloak } from '@react-keycloak/web';
 import { digest } from '@sd-jwt/crypto-nodejs';
 import { decodeSdJwt } from '@sd-jwt/decode';
 import { useTranslations } from 'next-intl';
-import { useCallback, useContext, useEffect, useState } from 'react';
+import { useContext, useEffect, useState } from 'react';
 import { Col, Container, Row } from 'react-bootstrap';
 import css from './wallet.module.scss';
 
 const Wallet = (): JSX.Element => {
   const { keycloak } = useKeycloak();
-  const { data, isLoading } = useApiData<CodedVerifiableCredentials[]>(
+  const { data, isLoading } = useApiData<{ credentials: Record<string, string> }>(
     'credentialList',
     `${getRuntimeApiConfig().apiUrl}/credentials`,
     {
       headers: { Authorization: `Bearer ${keycloak.token}` },
-      body: JSON.stringify({ search: '' }),
+      body: JSON.stringify({}),
       method: 'POST',
     }
   );
@@ -38,69 +32,32 @@ const Wallet = (): JSX.Element => {
   const t = useTranslations('CredentialsOverview');
   const [filteredCredentials, setFilteredCredentials] = useState<VerifiableCredentials[]>([]);
 
+  const [search, setSearch] = useState('');
   useEffect(() => {
     if (!data) return;
-
-    getDecodedCredentials(data).then(setFilteredCredentials).catch(setError);
-  }, [data]);
-
-  const decodeCredential = async (credential: CodedVerifiableCredentials): Promise<VerifiableCredentials> => {
-    const { credentials, description } = credential;
-
-    const decodedEntries: CredentialList[] = await Promise.all(
-      Object.keys(credentials).map(async key => {
-        let decodedCredentials: CredentialData;
-
-        if (credentials[key].type === 'vc+sd-jwt') {
-          const decodedCredential = await decodeSdJwt(credentials[key].data, digest);
-
-          decodedCredentials = {
-            vct: decodedCredential.jwt.payload.vct as string,
-            issuer: decodedCredential.jwt.payload.iss as string,
-            issuanceDate: decodedCredential.jwt.payload.iat as string,
-            credentialSubject: decodedCredential.jwt.payload as Record<string, string>,
-          };
+    Promise.all(
+      Object.entries(data.credentials ?? {}).map(async ([id, raw]) => {
+        let credential: CredentialData;
+        if (raw.trim().startsWith('{')) {
+          credential = JSON.parse(raw) as CredentialData;
         } else {
-          decodedCredentials = JSON.parse(credentials[key].data);
+          const decoded = await decodeSdJwt(raw, digest);
+          credential = {
+            vct: decoded.jwt.payload.vct as string,
+            issuer: decoded.jwt.payload.iss as string,
+            credentialSubject: decoded.jwt.payload as Record<string, string>,
+          };
         }
-
-        return {
-          [key]: decodedCredentials,
-        };
+        return { description: { id }, credentials: { [id]: credential } };
       })
-    );
-
-    return {
-      description,
-      credentials: decodedEntries.reduce((acc, entry) => ({ ...acc, ...entry }), {}),
-    };
-  };
-
-  const getDecodedCredentials = useCallback(
-    async (credentials: CodedVerifiableCredentials[]): Promise<VerifiableCredentials[]> => {
-      if (!credentials) return [];
-      return await Promise.all(credentials.map(decodeCredential));
-    },
-    []
-  );
-
-  const handleOnSearch = debounce((searchValue: string): void => {
-    const getFilteredCredentials = async (): Promise<CodedVerifiableCredentials[]> => {
-      return await genericFetch<CodedVerifiableCredentials[]>(
-        `${getRuntimeApiConfig().apiUrl}/credentials`,
-        {
-          headers: { Authorization: `Bearer ${keycloak.token}` },
-          body: JSON.stringify({ search: searchValue }),
-          method: 'POST',
-        }
-      );
-    };
-
-    getFilteredCredentials()
-      .then(async data => await getDecodedCredentials(data))
+    )
       .then(setFilteredCredentials)
       .catch(setError);
-  }, 500);
+  }, [data]);
+
+  const visibleCredentials = filteredCredentials.filter(credential =>
+    JSON.stringify(credential).toLowerCase().includes(search.toLowerCase())
+  );
 
   const renderCredentials = (): JSX.Element | JSX.Element[] | null => {
     if (isLoading) {
@@ -111,7 +68,7 @@ const Wallet = (): JSX.Element => {
       );
     }
 
-    if (!filteredCredentials.length) {
+    if (!visibleCredentials.length) {
       return (
         <div className={`${css['flex-center']} w-100`}>
           <NoData />
@@ -119,7 +76,7 @@ const Wallet = (): JSX.Element => {
       );
     }
 
-    return filteredCredentials.map((credential, i) => (
+    return visibleCredentials.map((credential, i) => (
       <CredentialColumn
         key={credential?.description?.id ?? i}
         credential={credential}
@@ -136,7 +93,7 @@ const Wallet = (): JSX.Element => {
           </div>
         </Col>
         <Col className={`${css['flex-center']} justify-content-end gap-2`}>
-          <SearchButton onSearch={handleOnSearch} />
+          <SearchButton onSearch={setSearch} />
         </Col>
       </Row>
 

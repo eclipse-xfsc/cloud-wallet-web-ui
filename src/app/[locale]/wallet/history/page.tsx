@@ -19,11 +19,9 @@ const History = (): JSX.Element => {
   const config = useQueryClient().getQueryData<DefaultConfig>(['defaultConfig']);
   const [tableData, setTableData] = useState<TableData>();
   const [historyLength, setHistoryLength] = useState<number>(0);
-  const { data, isLoading } = useApiData<Events[]>(
-    'historyList',
-    `${getRuntimeApiConfig().apiUrl}/accounts/history`,
-    { headers: { Authorization: `Bearer ${keycloak.token}` } }
-  );
+  const { data, isLoading } = useApiData<Events[]>('historyList', `${getRuntimeApiConfig().apiUrl}/history`, {
+    headers: { Authorization: `Bearer ${keycloak.token}` },
+  });
 
   useEffect(() => {
     if (!data || data.length <= 0) return;

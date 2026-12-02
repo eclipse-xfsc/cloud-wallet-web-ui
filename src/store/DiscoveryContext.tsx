@@ -25,7 +25,7 @@ const DiscoveryContext = ({ children }: DiscoveryContextProps): JSX.Element => {
   }, [configError]);
 
   async function getDefaultSettings(): Promise<DefaultConfig> {
-    return await genericFetch<DefaultConfig>(`${getRuntimeApiConfig().apiUrl}/accounts/configuration/user`, {
+    return await genericFetch<DefaultConfig>(`${getRuntimeApiConfig().apiUrl}/configuration/user`, {
       headers: {
         Authorization: `Bearer ${keycloak.token}`,
       },
@@ -33,7 +33,7 @@ const DiscoveryContext = ({ children }: DiscoveryContextProps): JSX.Element => {
   }
 
   async function setDefaultSettings(): Promise<void> {
-    await genericFetch(`${getRuntimeApiConfig().apiUrl}/accounts/configuration/user`, {
+    await genericFetch(`${getRuntimeApiConfig().apiUrl}/configuration/user`, {
       method: 'PUT',
       headers: {
         'Content-Type': 'application/json',

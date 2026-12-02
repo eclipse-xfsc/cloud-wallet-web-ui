@@ -1,13 +1,3 @@
-import { type GenericObjectType } from '@rjsf/utils';
-import type { JSONSchema7 } from 'json-schema';
-
-export interface PluginsData {
-  id: string;
-  name: string;
-  uploaded: string;
-  issuer: string;
-}
-
 export interface HistoryData {
   events: Events[];
 }
@@ -18,11 +8,6 @@ export interface Events {
   type: string;
   userId?: string;
   id?: string;
-}
-
-export interface IssuanceSchemaData {
-  id: string;
-  name: string;
 }
 
 export type Format = Record<
@@ -164,10 +149,6 @@ export interface Description {
   format?: string;
 }
 
-export interface CredentialOffer {
-  credential_offer: string;
-}
-
 export type DetailedSubject = Record<
   string,
   {
@@ -200,16 +181,6 @@ export interface VerifiablePresentation {
 export interface DefaultConfig {
   historyLimit: number;
   language: string;
-}
-
-export interface SchemaData {
-  data: SchemaDataWithId;
-  ui: GenericObjectType;
-}
-
-export interface SchemaDataWithId extends JSONSchema7 {
-  $id: string;
-  $schema: string;
 }
 
 export interface OfferingData {
@@ -278,20 +249,6 @@ export interface TxCode {
   input_mode: string;
   length: number;
   description: string;
-}
-
-export type IssuanceData = Record<string, Issuance>;
-
-export interface Issuance {
-  format: string;
-  scope: string;
-  cryptographic_binding_methods_supported: string[];
-  credential_signing_alg_values_supported: string[];
-  credential_definition: CredentialDefinition;
-  proof_types_supported: ProofTypesSupported;
-  display: DetailedDisplay[];
-  topic: string;
-  schema: SchemaData;
 }
 
 export interface CredentialDefinition {

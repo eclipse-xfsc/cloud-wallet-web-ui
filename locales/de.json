@@ -3,8 +3,7 @@
     "federation": "Föderation",
     "credentials": "Anmeldeinformationen",
     "selection": "Auswahl",
-    "offering": "Angebot",
-    "issuance": "Ausstellung"
+    "offering": "Angebot"
   },
   "Auth": {
     "login": "Anmelden",
@@ -54,7 +53,6 @@
   "WalletMenu": {
     "credentials": "Anmeldeinformationen",
     "overview": "Übersicht",
-    "issuance": "Ausstellung",
     "presentation": "Präsentationsauswahl",
     "presentations": "Präsentationen",
     "offering": "Angebot",
@@ -114,16 +112,6 @@
   "History": {
     "title": "Historie",
     "length": "Zeige {length} von {total} Einträgen"
-  },
-  "Issuance": {
-    "title": "Ausgabe",
-    "select": "Wählen",
-    "success-message": "Anmeldeinformationen erfolgreich ausgestellt",
-    "copy": "Kopieren",
-    "copy-crendential": "Kopieren Sie den folgenden Link, um die Anmeldeinformationen anzubieten",
-    "schema": "Schema",
-    "copied": "Der Link wurde in die Zwischenablage kopiert!",
-    "scan-qr": "Scannen Sie den QR-Code oder klicken Sie auf die Schaltfläche unten, um den Anmeldeinformationen-Link zu kopieren"
   },
   "Offering": {
     "title": "Nachweis empfangen",

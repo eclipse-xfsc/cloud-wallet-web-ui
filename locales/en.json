@@ -3,8 +3,7 @@
     "federation": "Federation",
     "credentials": "Credentials",
     "selection": "Selection",
-    "offering": "Offering",
-    "issuance": "Issuance"
+    "offering": "Offering"
   },
   "Auth": {
     "login": "Login",
@@ -54,7 +53,6 @@
   "WalletMenu": {
     "credentials": "Credentials",
     "overview": "Overview",
-    "issuance": "Issuance",
     "presentation": "Presentation Selection",
     "presentations": "Presentations",
     "offering": "Offering",
@@ -114,16 +112,6 @@
   "History": {
     "title": "History",
     "length": "Showing {length} of {total} entries"
-  },
-  "Issuance": {
-    "title": "Issuance",
-    "select": "Select",
-    "success-message": "Issuance successful!",
-    "copy": "Copy",
-    "copy-credential": "Copy the following link to offer the credential",
-    "schema": "Schema",
-    "copied": "The link was copied to the clipboard!",
-    "scan-qr": "Scan the QR code or click the button bellow to copy the credential link"
   },
   "Offering": {
     "title": "Offering",

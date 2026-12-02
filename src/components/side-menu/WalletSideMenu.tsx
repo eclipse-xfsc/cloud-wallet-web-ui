@@ -20,7 +20,6 @@ const WalletSideMenu = (): JSX.Element => {
   const links = getWalletMenuItems(t, locale);
   const sidebarRef = useRef<HTMLDivElement>(null);
 
-
   useEffect(() => {
     if (screenSize.width > 768 && open) {
       setOpen(false);

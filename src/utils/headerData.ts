@@ -36,12 +36,7 @@ export function getMenuItems(t: (str: string) => string, locale: string): MenuIt
         {
           title: t('selection'),
           id: 'selection',
-          path: `/${locale}/wallet/selection`,
-        },
-        {
-          title: t('issuance'),
-          id: 'issuance',
-          path: `/${locale}/wallet/issuance`,
+          path: `/${locale}/wallet/presentations`,
         },
         {
           title: t('offering'),
@@ -62,14 +57,6 @@ export function getWalletMenuItems(t: (str: string) => string, locale: string): 
         {
           name: t('overview'),
           href: `/${locale}/wallet/credentials`,
-        },
-        {
-          name: t('issuance'),
-          href: `/${locale}/wallet/issuance`,
-        },
-        {
-          name: t('presentation'),
-          href: `/${locale}/wallet/selection`,
         },
         {
           name: t('presentations'),

@@ -2,8 +2,7 @@
 
 import { ReactKeycloakProvider } from '@react-keycloak/web';
 import Keycloak from 'keycloak-js';
-import { useContext, useEffect, useState } from 'react';
-import { AppContext } from '@/store/AppContextProvider';
+import { useEffect, useState } from 'react';
 import { useAuthConfig } from '@/store/AuthConfigProvider';
 import LoadingSpinner from '../loading-spinner/LoadingSpinner';
 import { useTranslations } from 'next-intl';
@@ -11,7 +10,6 @@ import { useTranslations } from 'next-intl';
 const RegisterLogin = ({ children }: { children: React.ReactNode }): JSX.Element => {
   const config = useAuthConfig();
   const t = useTranslations('SimpleWallet');
-  const { setError } = useContext(AppContext);
   const [keycloak, setKeycloak] = useState<Keycloak>();
   const debug = process.env.NEXT_PUBLIC_LOCAL_LOGIN_DEBUG === 'true';
   const auth = config?.auth;
@@ -23,12 +21,6 @@ const RegisterLogin = ({ children }: { children: React.ReactNode }): JSX.Element
     console.info('[RegisterLogin] MOUNT');
     return () => console.info('[RegisterLogin] UNMOUNT');
   }, [debug]);
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const presentation = params.get('presentation');
-    if (presentation) localStorage.setItem('urlParams', JSON.stringify({ presentation }));
-  }, [setError]);
 
   useEffect(() => {
     if (!auth || !realm || !clientId) return;
