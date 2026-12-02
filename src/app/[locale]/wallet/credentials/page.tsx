@@ -39,6 +39,9 @@ const Wallet = (): JSX.Element => {
       if (!active) return;
       setFilteredCredentials(results.flatMap(r => r.status === 'fulfilled' ? [r.value] : []));
       setFailed(results.filter(r => r.status === 'rejected').length);
+    }).catch(error => {
+      if (!active) return;
+      console.error('Failed to decode credentials', error);
     });
     return () => { active = false; };
   }, [data]);
