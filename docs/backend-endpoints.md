@@ -158,16 +158,13 @@ The modern contract above is implemented by the simplified **mock UI**. The exis
 | POST | `/credentials` | Credential list/search (`{search}`) |
 | GET | `/offers` | Offers |
 | PUT | `/offers` | Import offer (`{credential_offer}`) |
-| POST | `/credentials/offers/{id}/accept` | Accept using `{keyId}` |
-| POST | `/credentials/offers/{id}/deny` | Reject offer |
+| DELETE | `/offers/accept/{id}` | Accept or reject using `{accept: boolean}`; gateway supplies holder context |
 | GET | `/presentations/selection/all` | Legacy presentation request list |
 | GET | `/presentations/selection/{id}` | Legacy matching credentials |
-| POST | `/presentations/proof/{id}` | Legacy proof (`{signKeyId, filters}`), not the modern consent API |
 | GET | `/presentations` | Legacy sent presentations |
 | GET | `/accounts/history` | Account history array |
-| GET | `/kms/did/list` | Existing DID selector used for receiving/presenting |
 
-Do not expose the legacy proof endpoint as a substitute for the real Holder manual-consent API. Migrate the production UI to `candidates` + `approve`, or add a contract-aware adapter that preserves selection validation and consent. Backup, devices, DID administration and plugin-management pages remain in the source as legacy routes, but are not part of the simplified navigation or the core endpoint list.
+Do not expose the legacy proof endpoint as a substitute for the real Holder manual-consent API. Migrate the production UI to `candidates` + `approve`, or add a contract-aware adapter that preserves selection validation and consent. Presentation submission is disabled until the gateway supports ownership-checked fulfillment.
 
 ## Credential listing: POST contract
 

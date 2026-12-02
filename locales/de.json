@@ -3,7 +3,6 @@
     "federation": "Föderation",
     "credentials": "Anmeldeinformationen",
     "selection": "Auswahl",
-    "dids": "DIDs",
     "offering": "Angebot",
     "issuance": "Ausstellung"
   },
@@ -61,9 +60,6 @@
     "offering": "Angebot",
     "settings": "Einstellungen",
     "plugin-overview": "Plugin-Übersicht",
-    "pairing-management": "Geräteverwaltung",
-    "identity-overview": "Identitätsübersicht",
-    "backup": "Sicherung",
     "history": "Verlauf"
   },
   "CredentialsOverview": {
@@ -81,16 +77,6 @@
     "show-on-menu": "Im Menü anzeigen",
     "see-details": "See Details",
     "plugin-details": "Plugin-Details"
-  },
-  "SettingsPairingManagement": {
-    "title": "Geräte",
-    "see-details": "Siehe Einzelheiten",
-    "connection-details": "Verbindungsdetails",
-    "block": "Blockieren",
-    "unblock": "Entsperren",
-    "delete": "Löschen",
-    "block-success": "Gerät erfolgreich blockiert!",
-    "delete-success": "Gerät erfolgreich gelöscht!"
   },
   "NoData": {
     "no-data": "Keine Daten gefunden"
@@ -115,26 +101,15 @@
     "drag-and-drop": "Ziehen Sie die Anmeldeinformationen per Drag-and-Drop nach rechts, um sie für die Präsentation auszuwählen.",
     "selected-credentials": "Ausgewählte Anmeldeinformationen",
     "confirm": "bestätigen",
-    "select-did": "Wählen Sie DID...",
     "presentation-transmitted": "Präsentation erfolgreich übertragen!",
     "create-did": "Erstellen Sie vor dem Fortfahren eine neue DID",
     "go-to-did-creation": "Gehe zu DIDs",
-    "no-credentials": "Keine Anmeldeinformationen gefunden!"
+    "no-credentials": "Keine Anmeldeinformationen gefunden!",
+    "fulfillment-unavailable": "Präsentation noch nicht verfügbar"
   },
   "PresentationsList": {
     "title": "Präsentation",
     "presentation": "Präsentation:"
-  },
-  "Backup": {
-    "title": "Sicherung",
-    "download": "Herunterladen",
-    "upload": "Hochladen",
-    "delete": "Löschen",
-    "add": "Backup hinzufügen",
-    "submit": "Einreichen",
-    "delete-success": "Backup erfolgreich gelöscht!",
-    "backup-name": "Sicherungsnamen",
-    "backup-name-placeholder": "Geben Sie den Sicherungsnamen ein"
   },
   "History": {
     "title": "Historie",
@@ -162,16 +137,7 @@
     "empty-offering": "Angebotslink darf nicht leer sein!",
     "create-success": "Angebot erfolgreich erstellt!",
     "accept-success": "Angebot erfolgreich akzeptiert!",
-    "deny-success": "Angebot erfolgreich abgelehnt!",
-    "did-empty": "DID darf nicht leer sein!"
-  },
-  "Did": {
-    "title": "DID",
-    "add": "DID hinzufügen",
-    "submit": "Einreichen",
-    "key-type-placeholder": "Geben Sie den Schlüsseltyp ein",
-    "empty-key-type": "Schlüsseltyp darf nicht leer sein!",
-    "create-success": "DID erfolgreich erstellt!"
+    "deny-success": "Angebot erfolgreich abgelehnt!"
   },
   "Plugin": {
     "not-found": "Plugin nicht gefunden"
@@ -221,8 +187,6 @@
     "offersError": "Offene Nachweise konnten nicht geladen werden.",
     "control": "Sie entscheiden, welche Daten Sie teilen.",
     "advanced": "Weitere Einstellungen",
-    "pairing-management": "Geräte",
-    "backup": "Sicherung",
     "did": "Identitäten",
     "plugin-overview": "Integrationen",
     "loginPending": "Anmeldung wird geöffnet …",

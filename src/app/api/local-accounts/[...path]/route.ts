@@ -8,9 +8,6 @@ const lists = new Set([
   'offers',
   'presentations',
   'presentations/selection/all',
-  'devices/list',
-  'kms/did/list',
-  'credentials/backup/all',
   'credentials/schemas',
 ]);
 let settings = { language: 'de', historyLimit: 10 };

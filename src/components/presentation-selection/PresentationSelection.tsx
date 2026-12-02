@@ -4,7 +4,6 @@ import CredentialColumn from '../credential-column/CredentialColumn';
 import css from './PresentationSelection.module.scss';
 import { Button, Tab, Tabs } from 'react-bootstrap';
 import { faRightLeft, faRightToBracket } from '@fortawesome/free-solid-svg-icons';
-import DidSelection from '../did-selection/DidSelection';
 import CardDocument from '../card-document/CardDocument';
 import type { CredentialData, Description, PresentationDefinitionData, VerifiableCredentials } from '@/service/types';
 import { useDrop } from 'react-dnd';
@@ -49,7 +48,6 @@ const PresentationSelection = ({ presentationDefinition }: PresentationSelection
     }),
   });
   const [presentation, setPresentation] = useState<CredentialDescription[]>([]);
-  const [selectedDID, setSelectedDID] = useState<string>('');
   const router = useRouter();
   const locale = useLocale();
 
@@ -86,44 +84,6 @@ const PresentationSelection = ({ presentationDefinition }: PresentationSelection
       });
   }, []);
 
-  const handleTransmitPresentation = (): void => {
-    const transmitPresentation = async (): Promise<any> => {
-      return await genericFetch(
-        `${getRuntimeApiConfig().apiUrl}/presentations/proof/${presentationDefinition.id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${keycloak.token}`,
-          },
-          method: 'POST',
-          body: JSON.stringify({
-            signKeyId: selectedDID,
-            filters: presentation.map<VerifiableCredentials>(credential => {
-              return {
-                description: {
-                  id: presentationDefinition.id,
-                  name: presentationDefinition.name,
-                  purpose: presentationDefinition.purpose,
-                  format: presentationDefinition.format ? Object.keys(presentationDefinition.format).join(',') : '',
-                },
-                credentials: {
-                  [credential.id]: credential.credential,
-                },
-              };
-            }),
-          }),
-        }
-      );
-    };
-
-    transmitPresentation()
-      .then(() => {
-        toast.success(t('presentation-transmitted'));
-        router.push(`/${locale}/wallet/presentations`);
-      })
-      .catch(error => {
-        setError(error);
-      });
-  };
 
   return (
     <div className={`d-flex justify-content-between ${css['selection-wrapper']}`}>
@@ -165,13 +125,12 @@ const PresentationSelection = ({ presentationDefinition }: PresentationSelection
         ref={drop}
       >
         <div className="d-flex align-items-center justify-content-between">
-          <DidSelection getSelectedDID={did => setSelectedDID(did)} />
 
           <Button
             variant="primary"
             className={`${css['flex-center']} gap-1`}
-            disabled={selectedDID === '' || filteredData.length !== 0}
-            onClick={handleTransmitPresentation}
+            disabled
+            title={t('fulfillment-unavailable')}
           >
             <span>{t('confirm')}</span>
             <FontAwesomeIcon

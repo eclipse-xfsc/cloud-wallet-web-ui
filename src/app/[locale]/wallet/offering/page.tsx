@@ -105,10 +105,10 @@ const Offering = (): JSX.Element => {
   }, [rowData]);
 
   const handleDenyOffering = async (value: TableBody): Promise<void> => {
-    await genericFetch(`${getRuntimeApiConfig().apiUrl}/credentials/offers/${value?.requestId}/deny`, {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${keycloak.token}` },
-      body: JSON.stringify({ keyId: '' }),
+    await genericFetch(`${getRuntimeApiConfig().apiUrl}/offers/accept/${encodeURIComponent(String(value?.requestId))}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${keycloak.token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ accept: false }),
     })
       .then(() => {
         void queryClient.invalidateQueries({ queryKey: ['offeringList'] });
@@ -134,16 +134,16 @@ const Offering = (): JSX.Element => {
       .catch(error => setError(error));
   };
 
-  const handleAcceptDenyOnSubmit = (did: string): void => {
+  const handleAcceptDenyOnSubmit = (): void => {
     const value = rowData?.get('accept');
 
     const acceptOffering = async (): Promise<void> => {
       setIsAccepting(true);
 
-      await genericFetch(`${getRuntimeApiConfig().apiUrl}/credentials/offers/${value?.requestId}/accept`, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${keycloak.token}` },
-        body: JSON.stringify({ keyId: did }),
+      await genericFetch(`${getRuntimeApiConfig().apiUrl}/offers/accept/${encodeURIComponent(String(value?.requestId))}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${keycloak.token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ accept: true }),
       });
     };
 

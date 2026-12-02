@@ -3,7 +3,6 @@
     "federation": "Federation",
     "credentials": "Credentials",
     "selection": "Selection",
-    "dids": "DIDs",
     "offering": "Offering",
     "issuance": "Issuance"
   },
@@ -61,9 +60,6 @@
     "offering": "Offering",
     "settings": "Settings",
     "plugin-overview": "Plugin Overview",
-    "pairing-management": "Pairing Management",
-    "identity-overview": "Identity Overview",
-    "backup": "Backup",
     "history": "History"
   },
   "CredentialsOverview": {
@@ -81,16 +77,6 @@
     "show-on-menu": "Show on Menu",
     "see-details": "See Details",
     "plugin-details": "Plugin Details"
-  },
-  "SettingsPairingManagement": {
-    "title": "Devices",
-    "see-details": "See Details",
-    "connection-details": "Connection Details",
-    "block": "Block",
-    "unblock": "Unblock",
-    "delete": "Delete",
-    "block-success": "Device blocked successfully!",
-    "delete-success": "Device deleted successfully!"
   },
   "NoData": {
     "no-data": "No data found"
@@ -115,26 +101,15 @@
     "drag-and-drop": "Drag and drop the credentials to the right to select them for the presentation.",
     "selected-credentials": "Selected Credentials",
     "confirm": "confirm",
-    "select-did": "Select DID...",
     "presentation-transmitted": "Presentation transmitted successfully!",
     "create-did": "Create a new DID before proceeding",
     "go-to-did-creation": "Go to DIDs",
-    "no-credentials": "No credentials found!"
+    "no-credentials": "No credentials found!",
+    "fulfillment-unavailable": "Presentation fulfillment not yet available"
   },
   "PresentationsList": {
     "title": "Presentations",
     "presentation": "Presentation:"
-  },
-  "Backup": {
-    "title": "Backup",
-    "download": "Download",
-    "upload": "Upload",
-    "delete": "Delete",
-    "add": "Add Backup",
-    "submit": "Submit",
-    "delete-success": "Backup deleted successfully!",
-    "backup-name": "Backup Name",
-    "backup-name-placeholder": "Enter the backup name"
   },
   "History": {
     "title": "History",
@@ -162,16 +137,7 @@
     "empty-offering": "Offering link cannot be empty!",
     "accept-success": "Offering accepted successfully!",
     "create-success": "Offering created successfully!",
-    "deny-success": "Offering denied successfully!",
-    "did-empty": "DID cannot be empty!"
-  },
-  "Did": {
-    "title": "DIDs",
-    "add": "Add DID",
-    "submit": "Submit",
-    "key-type-placeholder": "Select the key type",
-    "empty-key-type": "Key Type cannot be empty!",
-    "create-success": "DID created successfully!"
+    "deny-success": "Offering denied successfully!"
   },
   "Plugin": {
     "not-found": "Plugin not found"
@@ -221,8 +187,6 @@
     "offersError": "Pending credentials could not be loaded.",
     "control": "You decide which information to share.",
     "advanced": "More settings",
-    "pairing-management": "Devices",
-    "backup": "Backup",
     "did": "Identities",
     "plugin-overview": "Integrations",
     "loginPending": "Opening sign-in …",

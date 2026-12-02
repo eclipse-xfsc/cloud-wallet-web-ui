@@ -1,53 +1,11 @@
 import { type GenericObjectType } from '@rjsf/utils';
 import type { JSONSchema7 } from 'json-schema';
 
-export interface DidData {
-  list: Did[];
-}
-
-export interface Did {
-  id: string;
-  did: string;
-  timestamp: string;
-}
-
-export interface DevicesData {
-  added: string;
-  eventType: string;
-  group: string;
-  protocol: string;
-  remoteDid: string;
-  routingKey: string;
-  topic: string;
-  recipientDid: [string];
-  properties: {
-    account: string;
-    greeting: string;
-  };
-}
-
 export interface PluginsData {
   id: string;
   name: string;
   uploaded: string;
   issuer: string;
-}
-
-export interface BackupList {
-  backups: BackupData[];
-}
-
-export interface BackupData {
-  bindingId: string;
-  name: string;
-  timestamp: string;
-  credentials: string;
-  user_id: string;
-}
-
-export interface BackupUpload {
-  expiresInSeconds: number;
-  path: string;
 }
 
 export interface HistoryData {
@@ -65,11 +23,6 @@ export interface Events {
 export interface IssuanceSchemaData {
   id: string;
   name: string;
-}
-
-export interface BackupQrCodeData {
-  expiresInSeconds: number;
-  path: string;
 }
 
 export type Format = Record<

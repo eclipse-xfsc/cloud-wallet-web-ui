@@ -48,11 +48,6 @@ export function getMenuItems(t: (str: string) => string, locale: string): MenuIt
           id: 'offering',
           path: `/${locale}/wallet/offering`,
         },
-        {
-          title: t('dids'),
-          id: 'dids',
-          path: `/${locale}/wallet/did`,
-        },
       ],
     },
   ];
@@ -90,20 +85,7 @@ export function getWalletMenuItems(t: (str: string) => string, locale: string): 
       name: t('settings'),
       icon: faGear,
       href: `/${locale}/wallet/settings`,
-      children: [
-        {
-          name: t('pairing-management'),
-          href: `/${locale}/wallet/pairing-management`,
-        },
-        {
-          name: t('identity-overview'),
-          href: `/${locale}/wallet/did`,
-        },
-        {
-          name: t('backup'),
-          href: `/${locale}/wallet/backup`,
-        },
-      ],
+      children: [],
     },
   ];
 }
