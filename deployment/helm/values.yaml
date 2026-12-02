@@ -20,33 +20,6 @@ keycloak:
   subdomain: auth
   clientId: wallet-web
 
-# Reference only: the central Gateway is managed outside this chart.
-gateway:
-  name: envoy-gateway
-  namespace: infrastructure
-
-# Public exposure through an always-created tenant-owned ListenerSet.
-listenerSet:
-  listenerName: https
-  port: 443
-  annotations: {}
-  allowedRoutes:
-    namespaces:
-      from: Same
-  http:
-    enabled: false
-    listenerName: http
-    port: 80
-
-certificate:
-  enabled: true
-  # Empty => release-specific secret. Always in the release/ListenerSet namespace.
-  secretName: ""
-  issuerRef:
-    name: letsencrypt
-    kind: ClusterIssuer
-    group: cert-manager.io
-
 # Optional existing API gateway service in the release namespace.
 # Its /api path is forwarded unchanged. No API backend is deployed by this chart.
 api:
