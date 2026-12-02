@@ -1,8 +1,8 @@
 # Shared wrapper inputs: wallet.<global.tenantId>.<global.domain>.
 # Keep these under global; there are no root domain/tenantId inputs.
 global:
-  domain: example.org
-  tenantId: demo
+  domain: ""
+  tenantId: ""
 
 replicaCount: 1
 service:
@@ -17,6 +17,7 @@ frontendContainer:
 keycloak:
   # Empty authUrl => https://<subdomain>.<domain>; empty realm => tenantId.
   authUrl: ""
+  realm: ""
   subdomain: auth
   clientId: wallet-web
 

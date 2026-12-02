@@ -1,6 +1,6 @@
-{{- $reserved := list "KEYCLOAK_AUTH_URL" "KEYCLOAK_BASE_URL" "KEYCLOAK_REALM" "KEYCLOAK_CLIENT_ID" "NEXT_PUBLIC_API_URL" "NEXT_PUBLIC_ENV_URL" "NEXT_PUBLIC_API_URL_ACCOUNT_SERVICE" "WALLET_API_URL" "WALLET_ACCOUNT_SERVICE_URL" -}}
+{{- $reserved := list "KEYCLOAK_AUTH_URL" "KEYCLOAK_BASE_URL" "KEYCLOAK_REALM" "KEYCLOAK_CLIENT_ID" "NEXT_PUBLIC_API_URL" "NEXT_PUBLIC_ENV_URL" "NEXT_PUBLIC_API_URL_ACCOUNT_SERVICE" "NEXT_PUBLIC_API_URL_CONFIG_SERVICE" "WALLET_API_URL" "WALLET_ACCOUNT_SERVICE_URL" -}}
 {{- range $key, $value := .Values.env -}}
-{{- if has $key $reserved -}}{{ fail (printf "env.%s is generated; configure global.domain, global.tenantId or keycloak instead" $key) }}{{- end -}}
+{{- if has $key $reserved -}}{{ fail (printf "env.%s is generated; configure global, keycloak or api instead" $key) }}{{- end -}}
 {{- end }}
 apiVersion: apps/v1
 kind: Deployment
@@ -28,13 +28,13 @@ spec:
             - containerPort: {{ .Values.frontendContainer.port }}
           env:
             - name: KEYCLOAK_AUTH_URL
-              value: {{ default (printf "https://%s.%s" .Values.keycloak.subdomain .Values.global.domain) .Values.keycloak.authUrl | quote }}
+              value: {{ include "wallet.keycloakAuthUrl" . | quote }}
             - name: KEYCLOAK_REALM
-              value: {{ default .Values.global.tenantId .Values.keycloak.realm | quote }}
+              value: {{ include "wallet.keycloakRealm" . | quote }}
             - name: KEYCLOAK_CLIENT_ID
               value: {{ .Values.keycloak.clientId | quote }}
             - name: WALLET_API_URL
-              value: {{ printf "https://%s/api" (include "wallet.hostname" .) | quote }}
+              value: {{ include "web-ui.apiUrl" . | quote }}
             {{- range $k, $v := .Values.env }}
             - name: {{ $k }}
               value: {{ $v | quote }}

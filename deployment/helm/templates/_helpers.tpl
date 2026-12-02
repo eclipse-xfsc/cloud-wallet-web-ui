@@ -10,3 +10,29 @@ app.kubernetes.io/name: web-ui
 app.kubernetes.io/instance: {{ .Release.Name | quote }}
 {{- end -}}
 {{- define "wallet.listenerSetName" -}}{{ include "wallet.name" . }}-listeners{{- end -}}
+
+{{- define "wallet.keycloakAuthUrl" -}}
+{{- if .Values.keycloak.authUrl -}}
+{{- .Values.keycloak.authUrl -}}
+{{- else -}}
+{{- printf "https://%s.%s" (.Values.keycloak.subdomain | default "auth") (required "global.domain or keycloak.authUrl is required" .Values.global.domain) -}}
+{{- end -}}
+{{- end -}}
+{{- define "wallet.keycloakRealm" -}}
+{{- if .Values.keycloak.realm -}}
+{{- .Values.keycloak.realm -}}
+{{- else -}}
+{{- required "global.tenantId or keycloak.realm is required" .Values.global.tenantId -}}
+{{- end -}}
+{{- end -}}
+
+{{- define "web-ui.apiUrl" -}}
+{{- if .Values.api.url -}}
+{{- .Values.api.url -}}
+{{- else -}}
+{{- printf "https://wallet.%s.%s/api"
+    (required "global.tenantId is required" .Values.global.tenantId)
+    (required "global.domain is required" .Values.global.domain)
+-}}
+{{- end -}}
+{{- end -}}

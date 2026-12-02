@@ -1,5 +1,4 @@
 apiVersion: v2
-description: Tenant wallet with ListenerSet routing on an existing Gateway and cert-manager
-  TLS
+description: Tenant wallet frontend with runtime configuration
 name: web-ui
-version: 0.5.1
+version: 0.5.2
