@@ -14,7 +14,7 @@ import { useKeycloak } from '@react-keycloak/web';
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { Col, Container, Row } from 'react-bootstrap';
-import css from './wallet.module.scss';
+import css from './credentials/wallet.module.scss';
 
 const Wallet = (): JSX.Element => {
   const { keycloak } = useKeycloak();
