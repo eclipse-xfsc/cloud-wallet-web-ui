@@ -1,4 +1,5 @@
 'use client';
+import { parseCredentialOffer } from '@/service/credentials/credentialOffer';
 import { getRuntimeApiConfig } from '@/service/runtimeApiConfig';
 
 import AcceptDenyOfferingModal from '@/components/accept-offering-modal/AcceptOfferingModal';
@@ -122,7 +123,7 @@ const Offering = (): JSX.Element => {
     const offerLink = async (): Promise<void> => {
       await genericFetch(`${getRuntimeApiConfig().apiUrl}/offers`, {
         headers: { Authorization: `Bearer ${keycloak.token}` },
-        body: JSON.stringify({ credential_offer: data.offeringLink }),
+        body: JSON.stringify(parseCredentialOffer(data.offeringLink)),
         method: 'PUT',
       });
     };
