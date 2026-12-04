@@ -17,7 +17,7 @@ import { Button, Container } from 'react-bootstrap';
 import { toast } from 'react-toastify';
 
 function getFields(offering: CredentialConfiguration, locale: string): string {
-  const { credentialSubject } = offering.credential_definition;
+  const credentialSubject = offering.credential_definition?.credentialSubject;
 
   if (!credentialSubject) return '';
 
@@ -43,7 +43,10 @@ const Offering = (): JSX.Element => {
   });
 
   useEffect(() => {
-    if (!data || data.length <= 0) return;
+    if (!data || data.length === 0) {
+      setTableData({ head: ['', 'id', 'requestId', 'name', 'fields', 'status'], body: [] });
+      return;
+    }
 
     const tableBody = data.map(item => {
       const credentialTypes =
@@ -62,12 +65,13 @@ const Offering = (): JSX.Element => {
         }
 
         const offering = item.metadata.credential_configurations_supported[type];
+        const display = offering.display?.length ? getDetailedDisplay(offering.display, locale) : undefined;
 
         return {
-          logo: getDetailedDisplay(offering.display, locale).logo.url,
+          logo: display?.logo?.url ?? '',
           id: item.requestId,
           requestId: item.requestId,
-          name: getDetailedDisplay(offering.display, locale).name,
+          name: display?.name ?? type,
           fields: getFields(offering, locale),
           status: item.status,
         };
@@ -122,13 +126,13 @@ const Offering = (): JSX.Element => {
   const handleCreateOnSubmit = (data: OfferingLinkData): void => {
     const offerLink = async (): Promise<void> => {
       await genericFetch(`${getRuntimeApiConfig().apiUrl}/offers`, {
-        headers: { Authorization: `Bearer ${keycloak.token}` },
+        headers: { Authorization: `Bearer ${keycloak.token}`, 'Content-Type': 'application/json' },
         body: JSON.stringify(parseCredentialOffer(data.offeringLink)),
         method: 'PUT',
       });
     };
 
-    offerLink()
+    void offerLink()
       .then(() => {
         void queryClient.invalidateQueries({ queryKey: ['offeringList'] });
         toast.success(t('create-success'));
@@ -152,7 +156,7 @@ const Offering = (): JSX.Element => {
       );
     };
 
-    acceptOffering()
+    void acceptOffering()
       .then(() => {
         void queryClient.invalidateQueries({ queryKey: ['offeringList'] });
         toast.success(t('accept-success'));

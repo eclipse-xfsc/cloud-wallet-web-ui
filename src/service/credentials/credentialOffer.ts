@@ -12,7 +12,7 @@ export function parseCredentialOffer(input: string): CredentialOfferPayload {
   if (offers.length + uris.length !== 1) {
     throw new Error('Expected exactly one credential offer parameter');
   }
-  if (offers[0]) return { credential_offer: link };
-  if (uris[0]) return { credential_offer_uri: link };
+  if (offers[0]?.trim()) return { credential_offer: link };
+  if (uris[0]?.trim()) return { credential_offer_uri: link };
   throw new Error('Empty credential offer');
 }
