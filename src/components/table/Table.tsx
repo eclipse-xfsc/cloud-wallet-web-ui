@@ -83,6 +83,7 @@ const Table = ({
                 {Object.keys(body).map((key, i) => {
                   if (typeof body[key] === 'object') return null;
                   if (key === 'id' && !showId) return null;
+                  if (key === 'requestId' && !data.head.includes('requestId')) return null;
 
                   if (key === 'logo') {
                     return (

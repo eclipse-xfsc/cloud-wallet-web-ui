@@ -1,4 +1,7 @@
-export type CredentialOfferPayload = { credential_offer: string } | { credential_offer_uri: string };
+export type CredentialOfferPayload =
+  | { credential_offer: string }
+  | { credential_offer_uri: string };
+
 /** Select the REST field while preserving the original OID4VCI link. */
 export function parseCredentialOffer(input: string): CredentialOfferPayload {
   const link = input.trim();

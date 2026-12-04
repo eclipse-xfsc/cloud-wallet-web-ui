@@ -1,3 +1,4 @@
+import IncomingRequests from '@/components/wallet-ui/IncomingRequests';
 import RuntimeApiScript from '@/components/wallet-ui/RuntimeApiScript';
 import AuthConfigProvider from '@/store/AuthConfigProvider';
 import { readRuntimeAuthConfig } from '@/service/runtimeAuthConfig';
@@ -32,6 +33,7 @@ export default function WalletLayout({
           >
             <WalletProvider>
               <WalletNav />
+              <IncomingRequests />
               <main
                 id="main-content"
                 className="wallet-width wallet-main"

@@ -19,6 +19,7 @@ export async function hash(s: string, alg = 'SHA-256'): Promise<string> {
   return btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 export async function decode(id: string, raw: unknown): Promise<Credential> {
+  if (object(raw) && typeof raw.data === 'string') return decode(id, raw.data);
   const value = typeof raw === 'string' && raw.trim().startsWith('{') ? JSON.parse(raw) : raw;
   if (object(value)) {
     const types = Array.isArray(value.type) ? value.type : [value.type];
@@ -68,5 +69,6 @@ export async function decode(id: string, raw: unknown): Promise<Credential> {
   }
   const claims = expand(payload) as Claims;
   if (used.size !== disclosures.size) throw new Error('Unbound disclosure');
-  return { id, format: 'SD-JWT VC', type: String(payload.vct ?? ''), issuer: String(payload.iss ?? ''), claims, integrity: typeof payload['vct#integrity'] === 'string' ? payload['vct#integrity'] : undefined };
+  if (object(claims.vc)) { const vc = claims.vc; const types = Array.isArray(vc.type) ? vc.type : [vc.type]; return {id, format:'JWT VC', type:String(types.filter(t=>t && t!=='VerifiableCredential').pop() ?? ''), issuer:String(claims.iss ?? ''), claims:object(vc.credentialSubject)?vc.credentialSubject:vc}; }
+  return { id, format: claims.vct ? 'SD-JWT VC' : 'JWT', type: String(claims.vct ?? ''), issuer: String(claims.iss ?? ''), claims, integrity: typeof claims['vct#integrity'] === 'string' ? claims['vct#integrity'] : undefined };
 }

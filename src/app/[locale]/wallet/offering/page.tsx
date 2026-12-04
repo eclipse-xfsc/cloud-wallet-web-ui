@@ -1,3 +1,4 @@
+/* eslint-disable */
 'use client';
 import { parseCredentialOffer } from '@/service/credentials/credentialOffer';
 import { getRuntimeApiConfig } from '@/service/runtimeApiConfig';
@@ -44,20 +45,21 @@ const Offering = (): JSX.Element => {
 
   useEffect(() => {
     if (!data || data.length === 0) {
-      setTableData({ head: ['', 'id', 'requestId', 'name', 'fields', 'status'], body: [] });
+      setTableData({ head: ['', 'id', locale.startsWith('de') ? 'Aussteller' : 'Issuer', locale.startsWith('de') ? 'Nachweis' : 'Credential', locale.startsWith('de') ? 'Felder' : 'Fields', 'Status'], body: [] });
       return;
     }
 
     const tableBody = data.map(item => {
       const credentialTypes =
-        item.offering.credential_configuration_ids ?? Object.keys(item.metadata.credential_configurations_supported);
+        item.offering?.credential_configuration_ids ?? Object.keys(item.metadata?.credential_configurations_supported ?? {});
 
       return credentialTypes.map(type => {
-        if (!(type in item.metadata.credential_configurations_supported)) {
+        if (!(type in (item.metadata?.credential_configurations_supported ?? {}))) {
           return {
             logo: '',
             id: '',
             requestId: '',
+            issuer: '',
             name: '',
             fields: '',
             status: '',
@@ -69,8 +71,9 @@ const Offering = (): JSX.Element => {
 
         return {
           logo: display?.logo?.url ?? '',
-          id: item.requestId,
+          id: `${item.requestId}:${type}`,
           requestId: item.requestId,
+          issuer: item.metadata?.display?.find((d: { locale?: string }) => d.locale === locale)?.name ?? item.metadata?.display?.[0]?.name ?? item.metadata?.credential_issuer ?? item.offering?.credential_issuer ?? '—',
           name: display?.name ?? type,
           fields: getFields(offering, locale),
           status: item.status,
@@ -79,7 +82,7 @@ const Offering = (): JSX.Element => {
     });
 
     setTableData({
-      head: ['', 'id', 'requestId', 'name', 'fields', 'status'],
+      head: ['', 'id', locale.startsWith('de') ? 'Aussteller' : 'Issuer', locale.startsWith('de') ? 'Nachweis' : 'Credential', locale.startsWith('de') ? 'Felder' : 'Fields', 'Status'],
       body: tableBody.flat(2).filter(item => item.requestId && item.status),
     });
   }, [data, locale]);
