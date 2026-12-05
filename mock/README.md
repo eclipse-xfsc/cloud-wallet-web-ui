@@ -28,7 +28,7 @@ Für einen lokalen Produktionsbuild: `MOCK_MODE=true npm run build`, anschließe
 - `/de/demo/presentation/employment`: passenden Nachweis wählen, konkrete Angaben prüfen und ausdrücklich freigeben. Danach erscheint die Sendequittung.
 - `/de/demo/history`: Ereignisse `credential_received` und `presentation_sent`, mit Filter.
 - Sprachwahl direkt im Header von Startseite, Login und Wallet; alte `/de/demo/settings`-Links führen zur Wallet zurück. Der JWT-Testbutton ist entfernt; die API verifiziert weiterhin jeden geschützten Aufruf.
-- `/de/demo/links`: neue SD-JWT-/LDP-Angebote und OID4VP-Anfragen erzeugen. HTTP-Redirect, Direktlink und QR-Code führen zur jeweiligen Prüfseite. Custom-Scheme-Links können kopiert und im Importfeld geöffnet werden. Der eigene Importbereich /de/demo/import unterstützt außerdem QR-Bild-URLs, Upload und Zwischenablagebilder.
+- `/de/demo/links`: neue SD-JWT-/LDP-Angebote und OID4VP-Anfragen erzeugen. HTTP-Redirect, Direktlink und QR-Code führen zur jeweiligen Prüfseite. Custom-Scheme-Links können kopiert und im Importfeld geöffnet werden. Die Importfunktionen unter /de/demo/offer und /de/demo/presentation unterstützen QR-Bild-URLs, Upload und Zwischenablagebilder. Alte /de/demo/import-Links werden weitergeleitet.
 
 Englische Navigation über `/en/demo`. Deep Links sind illustrative `openid4vp://authorize?request_uri=...` bzw. `openid-credential-offer://?credential_offer_uri=...` URLs. Der lokale Import löst ausschließlich eigene Demo-Request-URIs auf, keine fremden URLs. Es wird kein nativer Betriebssystem-Protokollhandler installiert. Bei unangemeldetem Öffnen eines HTTP-Redirects wird das Ziel durch die Anmeldung erhalten.
 

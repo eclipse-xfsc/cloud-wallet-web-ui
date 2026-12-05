@@ -174,7 +174,7 @@ const Offering = (): JSX.Element => {
         <div className={`d-flex justify-content-between gap-2 mb-4`}>
           <h1 className="mb-0">{t('title')}</h1>
 
-          <Button onClick={() => setShowModal(true)}>{t('add')}</Button>
+          <Button onClick={() => setShowModal(true)}>{locale.startsWith('de') ? 'Angebot importieren' : 'Import offer'}</Button>
         </div>
 
         <Table

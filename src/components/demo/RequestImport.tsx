@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocale } from 'next-intl';
 interface Props {
   initialUri?: string;
+  kind?: 'offer' | 'presentation';
   onResolve: (uri: string) => Promise<void>;
 }
 async function decodeImage(blob: Blob, locale: string): Promise<string> {
@@ -34,7 +35,7 @@ async function decodeImage(blob: Blob, locale: string): Promise<string> {
     bitmap.close();
   }
 }
-export default function RequestImport({ initialUri, onResolve }: Props): JSX.Element {
+export default function RequestImport({ initialUri, onResolve, kind }: Props): JSX.Element {
   const tr = useDemoText();
   const locale = useLocale();
   const [value, setValue] = useState(initialUri ?? '');
@@ -123,7 +124,7 @@ export default function RequestImport({ initialUri, onResolve }: Props): JSX.Ele
         if (file) void run(async () => await readImage(file));
       }}
     >
-      <h2>{tr('Anfrage von einer anderen Website \u00F6ffnen')}</h2>
+      <h2>{tr(kind === 'offer' ? 'Angebot importieren' : 'Anfrage importieren')}</h2>
       <p>
         {tr(
           'Deep Link oder QR-Bild-URL einf\u00FCgen, eine Bilddatei hochladen oder ein kopiertes QR-Bild hier mit Strg/Cmd+V einf\u00FCgen.'
@@ -143,7 +144,7 @@ export default function RequestImport({ initialUri, onResolve }: Props): JSX.Ele
               setValue(event.target.value);
               setDecoded('');
             }}
-            placeholder={tr('openid4vp://\u2026 oder https://\u2026/qr.png')}
+            placeholder={kind === 'offer' ? 'openid-credential-offer://…' : 'openid4vp://…'}
           />
         </label>
         <button

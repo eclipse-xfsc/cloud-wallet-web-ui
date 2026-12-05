@@ -102,7 +102,7 @@ export default function DemoWallet({ path }: { path: string[] }): JSX.Element {
   const [offers, setOffers] = useState<Offer[]>([]);
   const [presentations, setPresentations] = useState<Presentation[]>([]);
   const [history, setHistory] = useState<HistoryEvent[]>([]);
-  const [uri, setUri] = useState('');
+  const [importArea, setImportArea] = useState<string>('');
   const [filter, setFilter] = useState('');
   const [origin, setOrigin] = useState('');
   const [refresh, setRefresh] = useState(0);
@@ -225,9 +225,32 @@ export default function DemoWallet({ path }: { path: string[] }): JSX.Element {
     ['presentation', t('send')],
     ['offer', t('receive')],
     ['history', t('history')],
-    ['import', tr('Anfrage importieren')],
     ['links', 'Demo-Links'],
   ];
+  const importUri = new URLSearchParams(search).get('uri') ?? undefined;
+  useEffect(() => {
+    if (view === 'import' && sessionValid) {
+      const area = importUri?.startsWith('openid-credential-offer:') ? 'offer' : 'presentation';
+      router.replace(`${base}/${area}${importUri ? `?uri=${encodeURIComponent(importUri)}` : ''}`);
+    }
+  }, [view, sessionValid, importUri, base, router]);
+  const importPanel = (area: 'offer' | 'presentation'): JSX.Element => (
+    <>
+      <button className="wallet-button" onClick={() => setImportArea(importArea === area ? '' : area)}>
+        {tr(area === 'offer' ? 'Angebot importieren' : 'Anfrage importieren')}
+      </button>
+      {(importArea === area || importUri) && (
+        <section className="demo-panel">
+          <RequestImport key={area} initialUri={importUri} kind={area} onResolve={async input => {
+            const resolved = await api<LinkResult>('/links/resolve', 'POST', { uri: input });
+            if (!resolved.path.startsWith(`/de/demo/${area}/`)) throw Error(tr('Falscher Anfragetyp.'));
+            setImportArea('');
+            router.push(resolved.path.replace('/de/', `/${locale}/`));
+          }} />
+        </section>
+      )}
+    </>
+  );
   const redirectLink = links ? `${origin}/api/mock/redirect/${links.type}/${links.id}?lang=${locale}` : '';
   const deepLink = links
     ? `${links.type === 'offer' ? 'openid-credential-offer://' : 'openid4vp://authorize'}?${
@@ -466,6 +489,7 @@ export default function DemoWallet({ path }: { path: string[] }): JSX.Element {
             {view === 'offer' && !id && (
               <>
                 <h1>{tr('Nachweis empfangen')}</h1>
+                {importPanel('offer')}
                 <p>{tr('Angebote pr\u00FCfen und anschlie\u00DFend bewusst annehmen.')}</p>
                 {offers.length === 0 && <p>{tr('Keine Angebote vorhanden.')}</p>}
                 {offers.map(o => (
@@ -544,6 +568,7 @@ export default function DemoWallet({ path }: { path: string[] }): JSX.Element {
             {view === 'presentation' && !id && (
               <>
                 <h1>{tr('Nachweis erbringen')}</h1>
+                {importPanel('presentation')}
                 {presentations.map(p => (
                   <section
                     key={p.id}
@@ -612,9 +637,9 @@ export default function DemoWallet({ path }: { path: string[] }): JSX.Element {
                   ))}
               </>
             )}
-            {(view === 'links' || view === 'import') && (
+            {view === 'links' && (
               <section className="demo-panel">
-                <h1>{view === 'import' ? tr('Anfrage importieren') : tr('Demo-Links und QR-Codes')}</h1>
+                <h1>{tr('Demo-Links und QR-Codes')}</h1>
                 {view === 'links' && (
                   <>
                     <div className="demo-buttons">
@@ -706,32 +731,20 @@ export default function DemoWallet({ path }: { path: string[] }): JSX.Element {
                         <button
                           className="wallet-button outline"
                           onClick={() => {
-                            setUri(deepLink);
+                            router.push(`${base}/${links.type}?uri=${encodeURIComponent(deepLink)}`);
                           }}
                         >
-                          {tr('Im Importfeld verwenden') + ' '}
+                          {tr('Im passenden Bereich öffnen') + ' '}
                         </button>
                         <p>
                           {tr(
-                            'Der QR-Code enth\u00E4lt einen im Browser \u00F6ffnenden HTTP-Link. Custom-Scheme-Links lassen sich unten importieren; eine native Protokollregistrierung wird nicht installiert.'
+                            'Der QR-Code enth\u00E4lt einen im Browser \u00F6ffnenden HTTP-Link. Custom-Scheme-Links lassen sich im passenden Bereich importieren; eine native Protokollregistrierung wird nicht installiert.'
                           ) + ' '}
                         </p>
                       </div>
                     )}
                   </>
                 )}
-                <RequestImport
-                  initialUri={
-                    uri ||
-                    (typeof window !== 'undefined'
-                      ? new URLSearchParams(window.location.search).get('uri') ?? undefined
-                      : undefined)
-                  }
-                  onResolve={async input => {
-                    const resolved = await api<LinkResult>('/links/resolve', 'POST', { uri: input });
-                    router.push(resolved.path.replace('/de/', `/${locale}/`));
-                  }}
-                />
                 <p>
                   <a
                     href="/api/mock/issuer-metadata"
