@@ -2,7 +2,6 @@ import LanguageSwitch from '@/components/wallet-ui/LanguageSwitch';
 import { readRuntimeAuthConfig } from '@/service/runtimeAuthConfig';
 import Link from 'next/link';
 import AccessLink from '@/components/wallet-ui/AccessLink';
-import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import Icon from '@/components/wallet-ui/Icon';
 export default function Home(): JSX.Element {
@@ -17,14 +16,8 @@ export default function Home(): JSX.Element {
           href={`/${locale}`}
           className="wallet-brand"
         >
-          <Image
-            src="/xfsc1.png"
-            alt="XFSC"
-            width={48}
-            height={48}
-            unoptimized
-          />{' '}
-          Wallet
+          <Icon name="wallet" />
+          <span>XFSC Wallet</span>
         </Link>
         <div className="wallet-account">
           <LanguageSwitch />

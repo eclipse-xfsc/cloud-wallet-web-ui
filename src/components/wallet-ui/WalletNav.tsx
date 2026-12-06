@@ -1,7 +1,7 @@
 'use client';
+import Icon from './Icon';
 import LanguageSwitch from './LanguageSwitch';
 import Link from 'next/link';
-import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 import { usePathname } from 'next/navigation';
 import AccountButton from '@/components/header/AccountButton';
@@ -24,14 +24,8 @@ export default function WalletNav(): JSX.Element {
           href={base}
           className="wallet-brand"
         >
-          <Image
-            src="/xfsc1.png"
-            alt="XFSC"
-            width={48}
-            height={48}
-            unoptimized
-          />{' '}
-          Wallet
+          <Icon name="wallet" />
+          <span>XFSC Wallet</span>
         </Link>
         <div className="wallet-account">
           <LanguageSwitch />
