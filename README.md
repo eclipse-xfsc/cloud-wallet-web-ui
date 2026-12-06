@@ -238,3 +238,9 @@ Only the 16 operations above are required by this selected contract. The mock al
 ### Wallet link import
 
 Use `/de/wallet/import?uri=<percent-encoded-openid-link>` (or `/en/wallet/import`). Direct query parameters on wallet pages are also recognized. Authentication precedes the confirmation dialog. Offers are submitted only after confirmation. Presentation links are stored as per-account, per-tab drafts, not sent to the verifier. The supplied verification service has no authenticated account-bound import endpoint; its public `/presentation/authorize` redirects and creates an unassigned record. Do not expose its assign route without ownership validation. No proof submission or automatic credential sharing is enabled by this change. Browser custom scheme registration is not included; configure verifier/issuer HTTPS wallet links explicitly. VCT metadata is fetched in the browser with integrity checks where provided; issuer CORS and HTTPS remain required.
+
+### Presentation disclosure selection
+
+The production consent page preselects requested top-level SD-JWT claim names and sends them as `selections[].disclosures`. It blocks missing claims, empty SD-JWT frames and unsupported nested/array paths. Required credential combinations must be complete. This is a conservative UI-only implementation: claim sets, nested paths and optional per-claim selection need further support; the server must independently enforce consent and validate the resulting disclosures. The signer API documents attribute-name frames; deployed SD-JWT filtering semantics still require an integration test.
+
+Focused tests: `tsc --strict --target ES2020 --module commonjs --outDir /tmp/disclosure-test src/service/credentials/disclosureSelection.ts && DISCLOSURE_MODULE=/tmp/disclosure-test/disclosureSelection.js node --test tests/disclosureSelection.test.cjs`.

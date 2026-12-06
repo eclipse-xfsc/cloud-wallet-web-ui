@@ -1,0 +1,9 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {disclosureSelection}=require(process.env.DISCLOSURE_MODULE);
+const c={format:'SD-JWT VC',claims:{test:'String value',other:'private'}};
+test('only requested claim',()=>assert.deepEqual(disclosureSelection(c,[{path:['test']}]),{valid:true,disclosures:['test']}));
+test('missing claim',()=>assert.equal(disclosureSelection(c,[{path:['missing']}]).valid,false));
+test('nested and wildcard fail closed',()=>{for(const path of [['test','nested'],['test',null]])assert.equal(disclosureSelection(c,[{path}]).valid,false)});
+test('empty frame blocked',()=>assert.equal(disclosureSelection(c,[]).valid,false));
+test('duplicate paths deduplicated',()=>assert.deepEqual(disclosureSelection(c,[{path:['test']},{path:['test']}]).disclosures,['test']));
