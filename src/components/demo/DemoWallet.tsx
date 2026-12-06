@@ -236,17 +236,25 @@ export default function DemoWallet({ path }: { path: string[] }): JSX.Element {
   }, [view, sessionValid, importUri, base, router]);
   const importPanel = (area: 'offer' | 'presentation'): JSX.Element => (
     <>
-      <button className="wallet-button" onClick={() => setImportArea(importArea === area ? '' : area)}>
+      <button
+        className="wallet-button"
+        onClick={() => setImportArea(importArea === area ? '' : area)}
+      >
         {tr(area === 'offer' ? 'Angebot importieren' : 'Anfrage importieren')}
       </button>
       {(importArea === area || importUri) && (
         <section className="demo-panel">
-          <RequestImport key={area} initialUri={importUri} kind={area} onResolve={async input => {
-            const resolved = await api<LinkResult>('/links/resolve', 'POST', { uri: input });
-            if (!resolved.path.startsWith(`/de/demo/${area}/`)) throw Error(tr('Falscher Anfragetyp.'));
-            setImportArea('');
-            router.push(resolved.path.replace('/de/', `/${locale}/`));
-          }} />
+          <RequestImport
+            key={area}
+            initialUri={importUri}
+            kind={area}
+            onResolve={async input => {
+              const resolved = await api<LinkResult>('/links/resolve', 'POST', { uri: input });
+              if (!resolved.path.startsWith(`/de/demo/${area}/`)) throw Error(tr('Falscher Anfragetyp.'));
+              setImportArea('');
+              router.push(resolved.path.replace('/de/', `/${locale}/`));
+            }}
+          />
         </section>
       )}
     </>
